@@ -188,6 +188,33 @@ def get_account_apy_config(
         return {}
 
 
+DEFAULT_INTEREST_CATEGORIES = frozenset({"Interest", "Savings Interest", "Interest Income"})
+
+
+def get_interest_categories(
+        config_file_path: str = ".streamlit/secrets.toml"
+) -> set[str]:
+    """
+    Return the categories that count as logged interest in the APY tracker.
+
+    Config format (optional; defaults to DEFAULT_INTEREST_CATEGORIES):
+        [expense_tracker]
+        interest_categories = ["Interest", "Dividends"]
+    """
+    try:
+        secrets = toml.loads(Path(config_file_path).read_text(encoding="utf-8"))
+        configured = secrets.get("expense_tracker", {}).get("interest_categories")
+    except (FileNotFoundError, toml.decoder.TomlDecodeError):
+        configured = None
+    if isinstance(configured, str):
+        configured = [configured]
+    if isinstance(configured, list):
+        cats = {str(c).strip() for c in configured if str(c).strip()}
+        if cats:
+            return cats
+    return set(DEFAULT_INTEREST_CATEGORIES)
+
+
 def get_google_sheet_titles_and_url(
         config_file_path: str = ".streamlit/secrets.toml",
         default_title: str | None = "Google Sheet"

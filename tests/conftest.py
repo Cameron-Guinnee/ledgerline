@@ -3,10 +3,16 @@
 import pandas as pd
 import pytest
 
+PORTFOLIO_COLS = [
+    "Date", "Symbol", "Asset Type", "Transaction Type",
+    "Shares", "Price Per Share", "Total", "Notes",
+]
+LEDGER_COLS = ["Date", "Memo", "Category", "Price"]
+
 
 def make_portfolio_df(rows: list[dict]) -> pd.DataFrame:
     """Build a prepped portfolio DataFrame (matching prep_portfolio_df output)."""
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows, columns=None if rows else PORTFOLIO_COLS)
     df["Date"] = pd.to_datetime(df["Date"])
     df["Shares"] = df["Shares"].astype(float)
     df["Price Per Share"] = df["Price Per Share"].astype(float)
@@ -18,7 +24,7 @@ def make_portfolio_df(rows: list[dict]) -> pd.DataFrame:
 
 def make_ledger_df(rows: list[dict]) -> pd.DataFrame:
     """Build a prepped ledger DataFrame."""
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows, columns=None if rows else LEDGER_COLS)
     df["Date"] = pd.to_datetime(df["Date"])
     df["Price"] = df["Price"].astype(float)
     return df

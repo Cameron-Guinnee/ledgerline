@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from common import parse_timestamp
 from portfolio_utils import compute_holdings, cached_live_prices, cached_dividend_info
 
 
@@ -88,20 +89,13 @@ def dividends_tab(df: pd.DataFrame) -> None:
     upcoming = []
     for sym in syms:
         info = div_info.get(sym, {})
-        ex_ts = info.get("ex_date")
-        if ex_ts:
-            try:
-                ex_date = pd.Timestamp(ex_ts, unit="s") if isinstance(ex_ts, (int, float)) \
-                    else pd.Timestamp(ex_ts)
-                ex_date = ex_date.normalize()
-                if ex_date >= today:
-                    upcoming.append({
-                        "Symbol": sym,
-                        "Ex-Dividend Date": ex_date,
-                        "Annual Rate": info.get("rate"),
-                    })
-            except Exception:
-                pass
+        ex_date = parse_timestamp(info.get("ex_date"))
+        if ex_date is not None and ex_date >= today:
+            upcoming.append({
+                "Symbol": sym,
+                "Ex-Dividend Date": ex_date,
+                "Annual Rate": info.get("rate"),
+            })
 
     if upcoming:
         upcoming_df = pd.DataFrame(upcoming).sort_values("Ex-Dividend Date")

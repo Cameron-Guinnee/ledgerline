@@ -2,6 +2,7 @@ import pandas as pd
 import streamlit as st
 from streamlit_gsheets import GSheetsConnection
 import tabs
+from common import parse_dates
 from utils import get_google_sheet_titles_and_url, get_worksheet, get_worksheet_dataframe
 
 st.title("📒 Ledger")
@@ -26,7 +27,14 @@ df = df[1:]
 df = df.dropna(subset=["Date", "Price", "Category"])
 df['Memo'] = df['Memo'].str.strip()
 df["Price"] = pd.to_numeric(df['Price'].map(lambda x: str(x).lstrip('$').replace(',', '')))
-df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y")
+df["Date"] = parse_dates(df["Date"])
+_bad_dates = int(df["Date"].isna().sum())
+if _bad_dates:
+    st.warning(
+        f"Skipped {_bad_dates} row(s) whose Date couldn't be read. "
+        "Use a format like 01/31/2024 or 2024-01-31."
+    )
+    df = df.dropna(subset=["Date"])
 df.sort_values(by="Date", ascending=False, inplace=True)
 
 # ── Sidebar ────────────────────────────────────────────────────────────────
@@ -50,12 +58,6 @@ with st.sidebar:
     owner_options: list[str] = ["All"] + df["Owner"].drop_duplicates().tolist()
     selected_owner: str | None = st.selectbox("👤 Owner", owner_options, index=0)
 
-    st.divider()
-    with st.expander("🔬 Raw data"):
-        st.write("dtypes:", df.dtypes.astype(str).to_dict())
-        st.write("shape:", df.shape)
-        raw_repr = df.head(5).map(lambda x: repr(x))
-        st.dataframe(raw_repr.astype(str), hide_index=True)
 
 NON_EXPENSE_CATS = {"Income", "Transfer In", "Transfer Out", "Savings"}
 

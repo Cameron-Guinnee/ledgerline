@@ -9,7 +9,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 from utils import get_worksheet_dataframe, get_worksheet
-from portfolio_utils import load_portfolio_df, prep_portfolio_df, compute_portfolio_value_over_time
+from common import parse_dates
+from portfolio_utils import load_portfolio_df, prep_portfolio_df, compute_portfolio_value_with_gaps
 
 NW_TTL = 10 * 60
 INFLOW_CATEGORIES = {"Income", "Deposit", "Transfer In"}
@@ -31,9 +32,9 @@ def _load_portfolio() -> pd.DataFrame | None:
 
 
 @st.cache_data(ttl=NW_TTL, show_spinner="Building portfolio history…")
-def _portfolio_value_over_time(df_json: str) -> pd.DataFrame:
+def _portfolio_value_over_time(df_json: str) -> tuple[pd.DataFrame, list[str]]:
     df = pd.read_json(io.StringIO(df_json), orient="records", convert_dates=["Date"])
-    return compute_portfolio_value_over_time(df)
+    return compute_portfolio_value_with_gaps(df)
 
 
 def _prep_ledger(raw: pd.DataFrame) -> pd.DataFrame:
@@ -43,7 +44,7 @@ def _prep_ledger(raw: pd.DataFrame) -> pd.DataFrame:
     df = df.dropna(subset=["Date", "Price", "Category"])
     df["Price"] = pd.to_numeric(df["Price"].map(lambda x: str(x).lstrip("$").replace(",", "")),
                                 errors="coerce").fillna(0.0)
-    df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y", errors="coerce")
+    df["Date"] = parse_dates(df["Date"])
     df = df.dropna(subset=["Date"])
     if "Account" not in df.columns:
         df["Account"] = "Checking"
@@ -96,9 +97,14 @@ else:
 # ── Process portfolio value ────────────────────────────────────────────────
 if portfolio_ok:
     port_df = prep_portfolio_df(raw_portfolio)
-    port_value_df = _portfolio_value_over_time(
+    port_value_df, missing_symbols = _portfolio_value_over_time(
         port_df.to_json(orient="records", date_format="iso")
     )
+    if missing_symbols:
+        st.warning(
+            f"No price history found for {', '.join(missing_symbols)}, so they count as $0 "
+            "and Net Worth is understated. Check the symbols on the Portfolio page."
+        )
     if not port_value_df.empty:
         port_series = port_value_df.set_index("Date")["Total Value"]
         port_series.index = pd.to_datetime(port_series.index).normalize()
