@@ -5,6 +5,23 @@ from utils import get_budget_config
 NON_BUDGET_CATS = {"Income", "Transfer In", "Transfer Out", "Savings"}
 
 
+def count_months(df: pd.DataFrame) -> int:
+    """Number of distinct calendar months with any transaction (at least 1)."""
+    if df.empty:
+        return 1
+    return max(int(df["Date"].dt.to_period("M").nunique()), 1)
+
+
+def period_budget_label(n_months: int) -> str:
+    """Explain how the period budget is derived from monthly targets."""
+    if n_months == 1:
+        return "Budget for this period: 1 month × monthly target."
+    return (
+        f"Budget for this period: {n_months} months × monthly target. "
+        "The filter covers several months, so each target is multiplied to match."
+    )
+
+
 def budgets_tab(df: pd.DataFrame) -> None:
     budgets = get_budget_config()
 
@@ -15,20 +32,15 @@ def budgets_tab(df: pd.DataFrame) -> None:
         )
         return
 
-    df = df.copy()
-    df = df[~df["Category"].isin(NON_BUDGET_CATS)]
-
-    # Determine how many months are represented in filtered_df
-    periods = df["Date"].dt.to_period("M").unique()
-    n_months = max(len(periods), 1)
+    # Count months before dropping income/transfers, so a month with no
+    # budgeted spending still counts toward the period budget.
+    n_months = count_months(df)
+    df = df[~df["Category"].isin(NON_BUDGET_CATS)].copy()
 
     # Actual spend per category (total across the filtered period)
     actual = df.groupby("Category")["Price"].sum()
 
-    st.caption(
-        f"Showing spend vs. budget across {n_months} month(s) in the current filter. "
-        "Monthly budget × number of months = period budget."
-    )
+    st.caption(period_budget_label(n_months))
     st.divider()
 
     over_budget = []
@@ -48,6 +60,8 @@ def budgets_tab(df: pd.DataFrame) -> None:
         col_label.caption(f"{pct * 100:.0f}% used")
         col_bar.progress(min(pct, 1.0))
         col_nums.write(f"${spent:,.0f} / ${limit:,.0f}")
+        if n_months > 1:
+            col_nums.caption(f"${limit / n_months:,.0f}/mo × {n_months}")
         if over:
             col_nums.caption(f":red[+${spent - limit:,.0f} over]")
 

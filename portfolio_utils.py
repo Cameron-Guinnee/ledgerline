@@ -5,6 +5,7 @@ from pathlib import Path
 import toml
 import pandas as pd
 import streamlit as st
+from common import parse_dates
 import yfinance as yf
 from gspread import service_account_from_dict
 
@@ -17,6 +18,9 @@ TRANSACTION_COLS = [
 
 ASSET_TYPES = ["Stock", "Crypto"]
 TRANSACTION_TYPES = ["Buy", "Sell", "Dividend"]
+
+# Days a held symbol may go without a price before it is reported as missing.
+MAX_UNPRICED_DAYS = 4
 
 
 # ── Sheet helpers ──────────────────────────────────────────────────────────
@@ -100,7 +104,7 @@ def append_portfolio_transaction(row: list, config_file_path: str = ".streamlit/
 
 def prep_portfolio_df(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    df["Date"] = pd.to_datetime(df["Date"], format="%m/%d/%Y", errors="coerce")
+    df["Date"] = parse_dates(df["Date"])
     df["Shares"] = pd.to_numeric(df["Shares"], errors="coerce").fillna(0.0)
     df["Price Per Share"] = pd.to_numeric(df["Price Per Share"], errors="coerce").fillna(0.0)
     df["Total"] = pd.to_numeric(df["Total"], errors="coerce").fillna(0.0)
@@ -188,16 +192,26 @@ def compute_portfolio_value_over_time(df: pd.DataFrame) -> pd.DataFrame:
     """
     Reconstruct daily total portfolio value using yfinance historical closes.
     Returns DataFrame with columns [Date, Total Value].
+
+    Use compute_portfolio_value_with_gaps to also learn which symbols had no
+    price data (those count as $0).
+    """
+    return compute_portfolio_value_with_gaps(df)[0]
+
+
+def compute_portfolio_value_with_gaps(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """
+    Same as compute_portfolio_value_over_time, but also returns the symbols
+    that had no price on at least one day they were held. Those days count
+    the symbol as worth $0, which understates the portfolio.
     """
     if df.empty:
-        return pd.DataFrame(columns=["Date", "Total Value"])
+        return pd.DataFrame(columns=["Date", "Total Value"]), []
 
     symbols = df["Symbol"].unique().tolist()
     start_date = df["Date"].min()
     end_date = pd.Timestamp.today().normalize()
     date_index = pd.date_range(start=start_date, end=end_date, freq="D")
-
-    portfolio_value = pd.Series(0.0, index=date_index)
 
     try:
         raw = yf.download(
@@ -226,10 +240,17 @@ def compute_portfolio_value_over_time(df: pd.DataFrame) -> pd.DataFrame:
             except Exception:
                 logging.warning("Could not fetch history for %s", sym)
 
-    for sym in symbols:
-        if sym not in all_hist.columns:
-            continue
+    return _value_from_history(df, all_hist, date_index)
 
+
+def _value_from_history(
+    df: pd.DataFrame, all_hist: pd.DataFrame, date_index: pd.DatetimeIndex
+) -> tuple[pd.DataFrame, list[str]]:
+    """Combine share counts with daily closes, reporting symbols that lack prices."""
+    portfolio_value = pd.Series(0.0, index=date_index)
+    missing: list[str] = []
+
+    for sym in df["Symbol"].unique().tolist():
         sym_txns = df[df["Symbol"] == sym].copy()
         sym_txns["Signed Shares"] = sym_txns.apply(
             lambda r: r["Shares"] if r["Transaction Type"] == "Buy"
@@ -241,13 +262,22 @@ def compute_portfolio_value_over_time(df: pd.DataFrame) -> pd.DataFrame:
         daily_delta = daily_delta.reindex(date_index, fill_value=0.0)
         cumulative_shares = daily_delta.cumsum()
 
-        portfolio_value += (cumulative_shares * all_hist[sym]).fillna(0.0)
+        prices = all_hist[sym] if sym in all_hist.columns \
+            else pd.Series(float("nan"), index=date_index)
+        held = cumulative_shares.abs() > 1e-9
+        # A few unpriced days are normal (a buy logged on a weekend or holiday
+        # before the first close). More than that means the ticker is missing.
+        if int((held & prices.isna()).sum()) > MAX_UNPRICED_DAYS:
+            missing.append(sym)
 
-    return (
+        portfolio_value += (cumulative_shares * prices).fillna(0.0)
+
+    result = (
         portfolio_value
         .reset_index()
         .rename(columns={"index": "Date", 0: "Total Value"})
     )
+    return result, missing
 
 
 # ── Analytics ──────────────────────────────────────────────────────────────
@@ -371,6 +401,8 @@ def cached_dividend_info(symbols: tuple[str, ...]) -> dict[str, dict]:
             result[sym] = {
                 "rate": info.get("dividendRate"),
                 "yield_pct": (info.get("dividendYield") or 0.0) * 100,
+                # yfinance returns this as Unix epoch seconds (an int).
+                # common.parse_timestamp also accepts ISO strings and dates.
                 "ex_date": info.get("exDividendDate"),
             }
         except Exception:

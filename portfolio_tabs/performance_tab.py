@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from portfolio_utils import (
-    compute_holdings, compute_portfolio_value_over_time,
+    compute_holdings, compute_portfolio_value_with_gaps,
     compute_portfolio_metrics, compute_drawdown_series,
     compute_xirr, compute_tax_lots,
     fetch_benchmark_history, cached_live_prices,
@@ -14,9 +14,9 @@ BENCHMARKS = {"None": None, "SPY (S&P 500)": "SPY", "QQQ (Nasdaq 100)": "QQQ"}
 
 
 @st.cache_data(ttl=3600, show_spinner="Building portfolio history…")
-def _cached_value_over_time(df_json: str) -> pd.DataFrame:
+def _cached_value_over_time(df_json: str) -> tuple[pd.DataFrame, list[str]]:
     df = pd.read_json(io.StringIO(df_json), orient="records", convert_dates=["Date"])
-    return compute_portfolio_value_over_time(df)
+    return compute_portfolio_value_with_gaps(df)
 
 
 def performance_tab(df: pd.DataFrame) -> None:
@@ -47,7 +47,13 @@ def performance_tab(df: pd.DataFrame) -> None:
     xirr_val = compute_xirr(cashflows, terminal_value=terminal_value)
 
     # ── Portfolio value series ─────────────────────────────────────────────
-    value_df = _cached_value_over_time(df.to_json(orient="records", date_format="iso"))
+    value_df, missing_symbols = _cached_value_over_time(df.to_json(orient="records", date_format="iso"))
+    if missing_symbols:
+        st.warning(
+            f"No price history found for {', '.join(missing_symbols)}. "
+            "They count as $0 in the charts below, so portfolio value is understated. "
+            "Check that each symbol is a valid Yahoo Finance ticker (crypto uses e.g. BTC-USD)."
+        )
 
     # ── KPI metrics ───────────────────────────────────────────────────────
     if not value_df.empty:

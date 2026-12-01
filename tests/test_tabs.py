@@ -21,7 +21,7 @@ from tabs.accounts_tab import _ensure_account_and_signed_amount, _balance_timese
 @_NEEDS_DATETIME
 class TestEnsureAccountAndSignedAmount:
     def _make(self, rows):
-        df = pd.DataFrame(rows)
+        df = pd.DataFrame(rows, columns=None if rows else ["Date", "Memo", "Category", "Price"])
         df["Date"] = pd.to_datetime(df["Date"])
         df["Price"] = df["Price"].astype(float)
         return df
@@ -140,7 +140,7 @@ from tabs.subscriptions_tab import _detect_subscriptions, _flag_anomalies
 @_NEEDS_DATETIME
 class TestDetectSubscriptions:
     def _make(self, rows):
-        df = pd.DataFrame(rows)
+        df = pd.DataFrame(rows, columns=None if rows else ["Date", "Memo", "Category", "Price"])
         df["Date"] = pd.to_datetime(df["Date"])
         df["Price"] = df["Price"].astype(float)
         return df
@@ -204,7 +204,7 @@ class TestDetectSubscriptions:
 @_NEEDS_DATETIME
 class TestFlagAnomalies:
     def _make(self, rows):
-        df = pd.DataFrame(rows)
+        df = pd.DataFrame(rows, columns=None if rows else ["Date", "Memo", "Category", "Price"])
         df["Date"] = pd.to_datetime(df["Date"])
         df["Price"] = df["Price"].astype(float)
         return df

@@ -1,7 +1,7 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from utils import get_account_apy_config
+from utils import get_account_apy_config, get_interest_categories
 
 INFLOW_CATEGORIES_DEFAULT = {"Income", "Deposit", "Transfer In"}
 
@@ -14,6 +14,15 @@ RANGE_PRESETS = {
     "All": "ALL",
     "Custom": "CUSTOM",
 }
+
+def monthly_rate_from_apy(apy_percent: float) -> float:
+    """
+    Convert an APY (annual percentage yield, compounded) to the equivalent
+    monthly rate. APY already includes compounding, so the monthly rate is
+    (1 + APY)^(1/12) - 1, not APY / 12.
+    """
+    return (1 + apy_percent / 100) ** (1 / 12) - 1
+
 
 FREQ_MAP = {
     "Daily": "D",
@@ -147,7 +156,7 @@ def accounts_tab(df: pd.DataFrame):
     st.subheader("Savings Interest Tracking")
     st.caption(
         "Projected vs. logged interest for accounts with an APY configured in secrets.toml. "
-        "Uses end-of-month balance × (APY / 12) as the monthly expected interest."
+        "Uses end-of-month balance × ((1 + APY)^(1/12) − 1) as the monthly expected interest."
     )
 
     # Get unfiltered data for accurate carry-in across all time
@@ -155,12 +164,12 @@ def accounts_tab(df: pd.DataFrame):
     df_all = df_all.sort_values("Date")
 
     # Find "Interest" transactions in the selected date range
-    interest_cats = {"Interest", "Savings Interest", "Interest Income"}
+    interest_cats = get_interest_categories()
     interest_txns = df_all[df_all["Category"].isin(interest_cats)].copy()
 
     rows = []
     for acct, apy in apy_config.items():
-        monthly_rate = apy / 100 / 12
+        monthly_rate = monthly_rate_from_apy(apy)
         acct_df = df_all[df_all["Account"] == acct]
         if acct_df.empty:
             continue
