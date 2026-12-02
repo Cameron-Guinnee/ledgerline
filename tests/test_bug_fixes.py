@@ -29,32 +29,32 @@ class TestMonthlyRateFromApy:
 
 # ── Configurable interest categories ──────────────────────────────────────
 
-from utils import get_interest_categories, DEFAULT_INTEREST_CATEGORIES
+from config import parse_config, DEFAULT_INTEREST_CATEGORIES
 
 
 class TestInterestCategories:
-    def test_default_when_no_file(self, tmp_path):
-        assert get_interest_categories(str(tmp_path / "missing.toml")) == set(DEFAULT_INTEREST_CATEGORIES)
+    def test_default_when_nothing_configured(self):
+        assert parse_config({}).interest_categories == set(DEFAULT_INTEREST_CATEGORIES)
 
-    def test_default_when_key_absent(self, minimal_secrets_toml):
-        path = minimal_secrets_toml("[expense_tracker]\n")
-        assert get_interest_categories(path) == set(DEFAULT_INTEREST_CATEGORIES)
+    def test_default_when_key_absent(self):
+        assert parse_config({"expense_tracker": {}}).interest_categories == set(DEFAULT_INTEREST_CATEGORIES)
 
-    def test_configured_list(self, minimal_secrets_toml):
-        path = minimal_secrets_toml('[expense_tracker]\ninterest_categories = ["HYSA Interest", "Bonus"]\n')
-        assert get_interest_categories(path) == {"HYSA Interest", "Bonus"}
+    def test_configured_list(self):
+        cfg = parse_config({"expense_tracker": {"interest_categories": ["HYSA Interest", "Bonus"]}})
+        assert cfg.interest_categories == {"HYSA Interest", "Bonus"}
 
-    def test_single_string(self, minimal_secrets_toml):
-        path = minimal_secrets_toml('[expense_tracker]\ninterest_categories = "Interest"\n')
-        assert get_interest_categories(path) == {"Interest"}
+    def test_single_string(self):
+        cfg = parse_config({"expense_tracker": {"interest_categories": "Interest"}})
+        assert cfg.interest_categories == {"Interest"}
 
-    def test_empty_list_falls_back(self, minimal_secrets_toml):
-        path = minimal_secrets_toml("[expense_tracker]\ninterest_categories = []\n")
-        assert get_interest_categories(path) == set(DEFAULT_INTEREST_CATEGORIES)
+    def test_empty_list_falls_back(self):
+        cfg = parse_config({"expense_tracker": {"interest_categories": []}})
+        assert cfg.interest_categories == set(DEFAULT_INTEREST_CATEGORIES)
 
-    def test_invalid_toml_falls_back(self, minimal_secrets_toml):
-        path = minimal_secrets_toml("not = [valid toml")
-        assert get_interest_categories(path) == set(DEFAULT_INTEREST_CATEGORIES)
+    def test_wrong_type_warns_and_falls_back(self):
+        cfg = parse_config({"expense_tracker": {"interest_categories": 5}})
+        assert cfg.interest_categories == set(DEFAULT_INTEREST_CATEGORIES)
+        assert cfg.warnings
 
 
 # ── Missing ticker prices ─────────────────────────────────────────────────

@@ -65,7 +65,7 @@ Combines ledger account balances with live portfolio value into a single unified
 | Library | Purpose |
 |---|---|
 | [Streamlit 1.58](https://streamlit.io/) | Web app framework |
-| [gspread](https://github.com/burnash/gspread) + [st-gsheets-connection](https://github.com/streamlit/gsheets-connection) | Google Sheets read/write |
+| [gspread](https://github.com/burnash/gspread) | Google Sheets read/write (service account) |
 | [Pandas](https://pandas.pydata.org/) | Data manipulation |
 | [Plotly](https://plotly.com/python/) | Interactive charts |
 | [yfinance](https://github.com/ranaroussi/yfinance) | Live and historical market prices |
@@ -121,6 +121,19 @@ worksheet   = 0
 ```
 
 > ⚠️ Never commit `secrets.toml` to version control — it contains sensitive credentials.
+
+**Other ways to connect.** Each connection can also point at a sheet shared as "Anyone with the link" (read-only, no credentials needed) or at a local CSV file, which is handy for trying the app with the bundled sample data:
+
+```toml
+[connections.gsheets]               # public Google Sheet (read-only)
+spreadsheet = "https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit"
+worksheet   = "Transactions"         # use the tab name for public sheets
+
+[connections.portfolio_gsheets]     # local CSV (read-only)
+csv = "sample_data/portfolio.csv"
+```
+
+The app checks these settings when it starts. Missing fields, a malformed key or a misspelled section name are reported at the top of the page with a suggested fix, instead of a feature quietly switching off.
 
 ### 4. (Optional) Configure owners, budgets, presets, and APY
 
@@ -208,10 +221,13 @@ Ledgerline/
 │   ├── allocation_tab.py
 │   ├── dividends_tab.py
 │   └── add_transaction_tab.py
-├── app.py                    # Main entry point (navigation setup)
+├── sample_data/              # Fictional ledger and portfolio CSVs for demos
+├── app.py                    # Main entry point (navigation, settings check)
+├── config.py                 # Reads and validates secrets.toml into typed settings
+├── data_sources.py           # Loads and cleans sheet/CSV data; writes new rows
+├── common.py                 # Shared date parsing helpers
 ├── styling.py                # Color maps and styling helpers
-├── utils.py                  # Ledger Google Sheets and config helpers
-├── portfolio_utils.py        # Portfolio data, market prices, and analytics
+├── portfolio_utils.py        # Position math, market prices, and analytics
 ├── requirements.txt          # Python dependencies
 ├── Dockerfile                # Container build configuration
 └── LICENSE                   # MIT License
@@ -223,11 +239,11 @@ Ledgerline/
 
 ### Ledger Sheet
 
-The first row is treated as a header. Columns used by the app:
+The header row can be the first row or sit below a title row; the app looks for the row that names `Date`, `Category` and `Price`. Column names aren't case-sensitive. Columns used by the app:
 
 | Date | Memo | Category | Owner | Account | Price | Payment Method | Shared |
 |------|------|----------|-------|---------|-------|----------------|--------|
-| MM/DD/YYYY | Description | e.g. "Dining" | e.g. "Alice" | e.g. "Checking" | e.g. "$12.34" | Credit / Debit / Cash / Check | Yes / No |
+| MM/DD/YYYY or YYYY-MM-DD | Description | e.g. "Dining" | e.g. "Alice" | e.g. "Checking" | e.g. "$12.34" | Credit / Debit / Cash / Check | Yes / No |
 
 `Category` values drive chart colors. The built-in categories are defined in `styling.py`. Use `"Income"` to mark income rows and `"Transfer In"` / `"Transfer Out"` for inter-account transfers (these are excluded from expense totals).
 

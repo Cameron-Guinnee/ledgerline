@@ -1,49 +1,37 @@
 import pandas as pd
 import streamlit as st
-from streamlit_gsheets import GSheetsConnection
 import tabs
-from common import parse_dates
-from utils import get_google_sheet_titles_and_url, get_worksheet, get_worksheet_dataframe
+from config import load_config
+from data_sources import DataSourceError, load_ledger, sheet_link
 
 st.title("📒 Ledger")
 
-conn: GSheetsConnection = st.connection("gsheets", type=GSheetsConnection)
-
-DATA_TTL_SECONDS = 10 * 60
-
-@st.cache_data(ttl=DATA_TTL_SECONDS)
-def load_data() -> pd.DataFrame:
-    df = get_worksheet_dataframe()
-    if df is not None:
-        return df
-    conn: GSheetsConnection = st.connection("gsheets", type=GSheetsConnection)
-    return conn.read(worksheet=get_worksheet(), ttl=DATA_TTL_SECONDS)
-
-df: pd.DataFrame = load_data()
-
-# Prep dataframe
-df.columns = df.iloc[0]
-df = df[1:]
-df = df.dropna(subset=["Date", "Price", "Category"])
-df['Memo'] = df['Memo'].str.strip()
-df["Price"] = pd.to_numeric(df['Price'].map(lambda x: str(x).lstrip('$').replace(',', '')))
-df["Date"] = parse_dates(df["Date"])
-_bad_dates = int(df["Date"].isna().sum())
-if _bad_dates:
-    st.warning(
-        f"Skipped {_bad_dates} row(s) whose Date couldn't be read. "
-        "Use a format like 01/31/2024 or 2024-01-31."
+source = load_config().ledger
+if source is None:
+    st.info(
+        "No ledger connected yet. Add a `[connections.gsheets]` section to "
+        "`.streamlit/secrets.toml` (see the README's setup section)."
     )
-    df = df.dropna(subset=["Date"])
-df.sort_values(by="Date", ascending=False, inplace=True)
+    st.stop()
+
+try:
+    result = load_ledger(source)
+except DataSourceError as e:
+    st.error(f"Couldn't load the ledger: {e}")
+    st.stop()
+
+for note in result.notes:
+    st.warning(note)
+
+df: pd.DataFrame = result.df.sort_values(by="Date", ascending=False)
+if df.empty:
+    st.info("The ledger has no transactions yet. Add one in the **Add Transaction** tab.")
 
 # ── Sidebar ────────────────────────────────────────────────────────────────
 with st.sidebar:
-    google_sheets_titles_and_url = get_google_sheet_titles_and_url()
-    if google_sheets_titles_and_url:
-        s_title, w_title, url = google_sheets_titles_and_url
-        title = f"{s_title} ({w_title})" if w_title else s_title
-        st.link_button(f"📝 {title}", url, help="Open in Google Sheets", use_container_width=True)
+    url = sheet_link(source)
+    if url:
+        st.link_button("📝 Ledger Sheet", url, help="Open in Google Sheets", use_container_width=True)
 
     if st.button("🔄 Refresh Data", use_container_width=True):
         st.cache_data.clear()
@@ -53,7 +41,7 @@ with st.sidebar:
 
     year_options: list[str] = df["Date"].dt.strftime('%Y').drop_duplicates().tolist()
     year_options.sort(reverse=True)
-    selected_year: str | None = st.selectbox("📆 Year", ["All"] + year_options, index=1)
+    selected_year: str | None = st.selectbox("📆 Year", ["All"] + year_options, index=1 if year_options else 0)
 
     owner_options: list[str] = ["All"] + df["Owner"].drop_duplicates().tolist()
     selected_owner: str | None = st.selectbox("👤 Owner", owner_options, index=0)
