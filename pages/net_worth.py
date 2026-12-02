@@ -8,27 +8,12 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-from utils import get_worksheet_dataframe, get_worksheet
-from common import parse_dates
-from portfolio_utils import load_portfolio_df, prep_portfolio_df, compute_portfolio_value_with_gaps
+from config import load_config
+from data_sources import DataSourceError, load_ledger, load_portfolio
+from portfolio_utils import compute_portfolio_value_with_gaps
 
 NW_TTL = 10 * 60
 INFLOW_CATEGORIES = {"Income", "Deposit", "Transfer In"}
-
-
-@st.cache_data(ttl=NW_TTL)
-def _load_ledger() -> pd.DataFrame | None:
-    from streamlit_gsheets import GSheetsConnection
-    df = get_worksheet_dataframe()
-    if df is not None:
-        return df
-    conn = st.connection("gsheets", type=GSheetsConnection)
-    return conn.read(worksheet=get_worksheet(), ttl=NW_TTL)
-
-
-@st.cache_data(ttl=NW_TTL)
-def _load_portfolio() -> pd.DataFrame | None:
-    return load_portfolio_df()
 
 
 @st.cache_data(ttl=NW_TTL, show_spinner="Building portfolio history…")
@@ -37,21 +22,23 @@ def _portfolio_value_over_time(df_json: str) -> tuple[pd.DataFrame, list[str]]:
     return compute_portfolio_value_with_gaps(df)
 
 
-def _prep_ledger(raw: pd.DataFrame) -> pd.DataFrame:
-    df = raw.copy()
-    df.columns = df.iloc[0]
-    df = df[1:]
-    df = df.dropna(subset=["Date", "Price", "Category"])
-    df["Price"] = pd.to_numeric(df["Price"].map(lambda x: str(x).lstrip("$").replace(",", "")),
-                                errors="coerce").fillna(0.0)
-    df["Date"] = parse_dates(df["Date"])
-    df = df.dropna(subset=["Date"])
-    if "Account" not in df.columns:
-        df["Account"] = "Checking"
-    df["Signed Amount"] = df.apply(
-        lambda r: r["Price"] if r["Category"] in INFLOW_CATEGORIES else -r["Price"], axis=1
-    )
+def _signed_ledger(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    df["Signed Amount"] = df["Price"].where(df["Category"].isin(INFLOW_CATEGORIES), -df["Price"])
     return df.sort_values("Date")
+
+
+def _try_load(loader, source, label: str) -> pd.DataFrame | None:
+    if source is None:
+        return None
+    try:
+        result = loader(source)
+    except DataSourceError as e:
+        st.warning(f"Couldn't load the {label}: {e}")
+        return None
+    for note in result.notes:
+        st.caption(f"{label.capitalize()}: {note}")
+    return result.df
 
 
 st.title("📊 Net Worth")
@@ -63,19 +50,23 @@ with st.sidebar:
         st.rerun()
 
 # ── Load data ──────────────────────────────────────────────────────────────
-raw_ledger = _load_ledger()
-raw_portfolio = _load_portfolio()
+config = load_config()
+ledger_raw = _try_load(load_ledger, config.ledger, "ledger")
+port_df = _try_load(load_portfolio, config.portfolio, "portfolio")
 
-ledger_ok = raw_ledger is not None
-portfolio_ok = raw_portfolio is not None and not raw_portfolio.empty
+ledger_ok = ledger_raw is not None and not ledger_raw.empty
+portfolio_ok = port_df is not None and not port_df.empty
 
 if not ledger_ok and not portfolio_ok:
-    st.error("Neither ledger nor portfolio data is available. Configure both sheets first.")
+    st.info(
+        "Net Worth combines your ledger and portfolio. Connect at least one of them in "
+        "`.streamlit/secrets.toml` (see the README's setup section)."
+    )
     st.stop()
 
 # ── Process ledger balances ────────────────────────────────────────────────
 if ledger_ok:
-    ledger_df = _prep_ledger(raw_ledger)
+    ledger_df = _signed_ledger(ledger_raw)
     end_date = ledger_df["Date"].max().normalize()
     start_date = ledger_df["Date"].min().normalize()
     date_index = pd.date_range(start=start_date, end=end_date, freq="D")
@@ -96,7 +87,6 @@ else:
 
 # ── Process portfolio value ────────────────────────────────────────────────
 if portfolio_ok:
-    port_df = prep_portfolio_df(raw_portfolio)
     port_value_df, missing_symbols = _portfolio_value_over_time(
         port_df.to_json(orient="records", date_format="iso")
     )

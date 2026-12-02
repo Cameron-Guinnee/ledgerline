@@ -1,6 +1,6 @@
 import pandas as pd
 import streamlit as st
-from utils import get_budget_config
+from config import load_config
 
 NON_BUDGET_CATS = {"Income", "Transfer In", "Transfer Out", "Savings"}
 
@@ -23,7 +23,7 @@ def period_budget_label(n_months: int) -> str:
 
 
 def budgets_tab(df: pd.DataFrame) -> None:
-    budgets = get_budget_config()
+    budgets = load_config().budgets
 
     if not budgets:
         st.info(

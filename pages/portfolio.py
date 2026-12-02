@@ -1,18 +1,15 @@
 import streamlit as st
 import portfolio_tabs
-from portfolio_utils import load_portfolio_df, prep_portfolio_df, get_portfolio_sheet_url
+from config import load_config
+from data_sources import DataSourceError, load_portfolio, sheet_link
 
-PORTFOLIO_TTL = 5 * 60
+st.title("💼 Portfolio")
 
-
-@st.cache_data(ttl=PORTFOLIO_TTL)
-def load_portfolio():
-    return load_portfolio_df()
-
+source = load_config().portfolio
 
 # ── Sidebar ────────────────────────────────────────────────────────────────
 with st.sidebar:
-    url = get_portfolio_sheet_url()
+    url = sheet_link(source)
     if url:
         st.link_button("📝 Portfolio Sheet", url, help="Open in Google Sheets", use_container_width=True)
 
@@ -20,34 +17,23 @@ with st.sidebar:
         st.cache_data.clear()
         st.rerun()
 
-# ── Load & prep data ───────────────────────────────────────────────────────
-raw_df = load_portfolio()
-
-if raw_df is None:
-    st.error(
-        "Portfolio sheet not configured. "
-        "Add `[connections.portfolio_gsheets]` to `.streamlit/secrets.toml`."
+# ── Load data ──────────────────────────────────────────────────────────────
+if source is None:
+    st.info(
+        "No portfolio connected yet. Add a `[connections.portfolio_gsheets]` section to "
+        "`.streamlit/secrets.toml` (see the README's setup section)."
     )
-    with st.expander("Configuration example"):
-        st.code(
-            """
-[connections.portfolio_gsheets]
-type = "service_account"
-spreadsheet = "https://docs.google.com/spreadsheets/d/<YOUR_SHEET_ID>/edit"
-worksheet = 0
-project_id = "..."
-private_key_id = "..."
-private_key = "-----BEGIN RSA PRIVATE KEY-----\\n...\\n-----END RSA PRIVATE KEY-----\\n"
-client_email = "...@....iam.gserviceaccount.com"
-client_id = "..."
-auth_uri = "https://accounts.google.com/o/oauth2/auth"
-token_uri = "https://oauth2.googleapis.com/token"
-""",
-            language="toml",
-        )
     st.stop()
 
-df = prep_portfolio_df(raw_df) if not raw_df.empty else raw_df
+try:
+    result = load_portfolio(source)
+except DataSourceError as e:
+    st.error(f"Couldn't load the portfolio: {e}")
+    st.stop()
+
+for note in result.notes:
+    st.warning(note)
+df = result.df
 
 # ── Tabs ───────────────────────────────────────────────────────────────────
 holdings_tab, performance_tab, allocation_tab, dividends_tab, add_tab = st.tabs([

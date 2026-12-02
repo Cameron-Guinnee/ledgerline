@@ -1,20 +1,12 @@
-"""Portfolio utilities: Google Sheet access, position math, live/historical prices."""
+"""Portfolio utilities: position math, live/historical prices, analytics."""
 
 import logging
-from pathlib import Path
-import toml
 import pandas as pd
 import streamlit as st
-from common import parse_dates
+from data_sources import PORTFOLIO_COLUMNS, clean_portfolio
 import yfinance as yf
-from gspread import service_account_from_dict
 
-PORTFOLIO_CONNECTION_KEY = "portfolio_gsheets"
-
-TRANSACTION_COLS = [
-    "Date", "Symbol", "Asset Type", "Transaction Type",
-    "Shares", "Price Per Share", "Total", "Notes",
-]
+TRANSACTION_COLS = PORTFOLIO_COLUMNS
 
 ASSET_TYPES = ["Stock", "Crypto"]
 TRANSACTION_TYPES = ["Buy", "Sell", "Dividend"]
@@ -23,92 +15,11 @@ TRANSACTION_TYPES = ["Buy", "Sell", "Dividend"]
 MAX_UNPRICED_DAYS = 4
 
 
-# ── Sheet helpers ──────────────────────────────────────────────────────────
-
-def _read_secrets(config_file_path: str = ".streamlit/secrets.toml") -> dict:
-    try:
-        return toml.loads(Path(config_file_path).read_text(encoding="utf-8"))
-    except (FileNotFoundError, toml.decoder.TomlDecodeError):
-        return {}
-
-
-def _get_portfolio_config(config_file_path: str = ".streamlit/secrets.toml") -> dict | None:
-    secrets = _read_secrets(config_file_path)
-    try:
-        return secrets["connections"][PORTFOLIO_CONNECTION_KEY]
-    except KeyError:
-        return None
-
-
-def get_portfolio_spreadsheet(config_file_path: str = ".streamlit/secrets.toml"):
-    config = _get_portfolio_config(config_file_path)
-    if not config:
-        return None
-    try:
-        client = service_account_from_dict(config)
-        return client.open_by_url(config["spreadsheet"])
-    except Exception:
-        logging.exception("Failed to open portfolio spreadsheet")
-        return None
-
-
-def get_portfolio_worksheet(config_file_path: str = ".streamlit/secrets.toml"):
-    config = _get_portfolio_config(config_file_path)
-    if not config:
-        return None
-    spreadsheet = get_portfolio_spreadsheet(config_file_path)
-    if not spreadsheet:
-        return None
-    try:
-        worksheet_id = config.get("worksheet", 0)
-        if isinstance(worksheet_id, int):
-            return spreadsheet.get_worksheet(worksheet_id)
-        return spreadsheet.worksheet(str(worksheet_id))
-    except Exception:
-        logging.exception("Failed to open portfolio worksheet")
-        return None
-
-
-def get_portfolio_sheet_url(config_file_path: str = ".streamlit/secrets.toml") -> str | None:
-    config = _get_portfolio_config(config_file_path)
-    if config:
-        return config.get("spreadsheet")
-    return None
-
-
-def load_portfolio_df(config_file_path: str = ".streamlit/secrets.toml") -> pd.DataFrame | None:
-    ws = get_portfolio_worksheet(config_file_path)
-    if ws is None:
-        return None
-    values = ws.get_all_values()
-    if not values:
-        return pd.DataFrame(columns=TRANSACTION_COLS)
-    header, *rows = values
-    rows = [r for r in rows if any(c.strip() for c in r)]
-    return pd.DataFrame(rows, columns=header) if rows else pd.DataFrame(columns=header)
-
-
-def append_portfolio_transaction(row: list, config_file_path: str = ".streamlit/secrets.toml") -> bool:
-    ws = get_portfolio_worksheet(config_file_path)
-    if ws is None:
-        return False
-    try:
-        ws.append_row(row, value_input_option="USER_ENTERED")
-        return True
-    except Exception:
-        logging.exception("Failed to append portfolio transaction")
-        return False
-
-
 # ── Data prep ──────────────────────────────────────────────────────────────
 
 def prep_portfolio_df(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.copy()
-    df["Date"] = parse_dates(df["Date"])
-    df["Shares"] = pd.to_numeric(df["Shares"], errors="coerce").fillna(0.0)
-    df["Price Per Share"] = pd.to_numeric(df["Price Per Share"], errors="coerce").fillna(0.0)
-    df["Total"] = pd.to_numeric(df["Total"], errors="coerce").fillna(0.0)
-    return df.dropna(subset=["Date"])
+    """Clean raw portfolio rows (see data_sources.clean_portfolio)."""
+    return clean_portfolio(df).df
 
 
 # ── Position math ──────────────────────────────────────────────────────────

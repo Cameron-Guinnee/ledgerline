@@ -1,0 +1,678 @@
+Ledgerline sample data (fictional),,,,,,,
+Date,Memo,Category,Owner,Account,Price,Payment Method,Shared
+01/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+01/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+01/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+01/01/2025,Opening balance,Transfer In,Alex,High Yield Savings,"$5,000.00",Debit,No
+01/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+01/02/2025,Trader Joe's,Grocery,Alex,Checking,$126.44,Credit,Yes
+01/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+01/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+01/08/2025,Thai Palace,Dining,Alex,Checking,$14.30,Credit,No
+01/09/2025,Electric,Utility,Sam,Checking,$92.67,Debit,Yes
+01/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+01/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+01/12/2025,Trader Joe's,Grocery,Alex,Checking,$40.44,Debit,Yes
+01/13/2025,Trader Joe's,Grocery,Alex,Checking,$154.08,Credit,Yes
+01/14/2025,Trader Joe's,Grocery,Alex,Checking,$48.15,Debit,Yes
+01/14/2025,Haircut,Personal Care,Alex,Checking,$51.50,Cash,No
+01/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+01/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+01/15/2025,Sushi bar,Dining,Sam,Checking,$35.84,Credit,No
+01/16/2025,Sushi bar,Dining,Sam,Checking,$67.85,Credit,No
+01/17/2025,Gas station,Petrol,Sam,Checking,$56.25,Credit,No
+01/18/2025,Chipotle,Dining,Sam,Checking,$51.14,Credit,No
+01/19/2025,Kroger,Grocery,Alex,Checking,$176.56,Credit,Yes
+01/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+01/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+01/21/2025,Thai Palace,Dining,Sam,Checking,$15.50,Credit,No
+01/22/2025,Thai Palace,Dining,Alex,Checking,$52.78,Credit,No
+01/23/2025,Chipotle,Dining,Alex,Checking,$55.66,Credit,No
+01/24/2025,Gas station,Petrol,Sam,Checking,$38.64,Credit,No
+01/28/2025,Savings interest,Interest,Alex,High Yield Savings,$38.82,Debit,No
+01/28/2025,Thai Palace,Dining,Sam,Checking,$40.27,Credit,No
+02/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+02/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+02/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+02/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+02/02/2025,Whole Foods,Grocery,Sam,Checking,$76.27,Debit,Yes
+02/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+02/03/2025,Trader Joe's,Grocery,Sam,Checking,$103.74,Credit,Yes
+02/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+02/05/2025,Gas station,Petrol,Alex,Checking,$49.76,Credit,No
+02/06/2025,Trader Joe's,Grocery,Sam,Checking,$43.55,Debit,Yes
+02/09/2025,Electric,Utility,Sam,Checking,$80.64,Debit,Yes
+02/11/2025,Whole Foods,Grocery,Sam,Checking,$119.08,Debit,Yes
+02/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+02/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+02/12/2025,Coffee shop,Dining,Alex,Checking,$19.62,Credit,No
+02/13/2025,Sushi bar,Dining,Sam,Checking,$76.02,Credit,No
+02/14/2025,Trader Joe's,Grocery,Alex,Checking,$145.86,Debit,Yes
+02/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+02/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+02/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+02/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+02/22/2025,Whole Foods,Grocery,Alex,Checking,$171.39,Debit,Yes
+02/24/2025,Thai Palace,Dining,Sam,Checking,$38.10,Credit,No
+02/27/2025,Coffee shop,Dining,Sam,Checking,$62.39,Credit,No
+02/28/2025,Savings interest,Interest,Alex,High Yield Savings,$41.84,Debit,No
+02/28/2025,Coffee shop,Dining,Alex,Checking,$20.81,Credit,No
+03/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+03/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+03/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+03/01/2025,Chipotle,Dining,Alex,Checking,$55.28,Credit,No
+03/01/2025,Sushi bar,Dining,Sam,Checking,$83.34,Credit,No
+03/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+03/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+03/04/2025,Trader Joe's,Grocery,Alex,Checking,$112.81,Debit,Yes
+03/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+03/05/2025,Pizza night,Dining,Sam,Checking,$54.38,Credit,No
+03/05/2025,Chipotle,Dining,Sam,Checking,$65.01,Credit,No
+03/09/2025,Electric,Utility,Sam,Checking,$111.24,Debit,Yes
+03/10/2025,Trader Joe's,Grocery,Alex,Checking,$95.75,Debit,Yes
+03/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+03/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+03/12/2025,Amazon,Shopping,Sam,Checking,$107.28,Credit,No
+03/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+03/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+03/15/2025,Kroger,Grocery,Sam,Checking,$92.85,Credit,Yes
+03/15/2025,Costco,Grocery,Alex,Checking,$84.31,Credit,Yes
+03/15/2025,Coffee shop,Dining,Sam,Checking,$32.01,Credit,No
+03/16/2025,Kroger,Grocery,Alex,Checking,$62.64,Credit,Yes
+03/16/2025,Chipotle,Dining,Alex,Checking,$73.37,Credit,No
+03/16/2025,Thai Palace,Dining,Alex,Checking,$23.80,Credit,No
+03/17/2025,Pizza night,Dining,Alex,Checking,$61.14,Credit,No
+03/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+03/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+03/20/2025,Whole Foods,Grocery,Alex,Checking,$135.12,Credit,Yes
+03/23/2025,Gas station,Petrol,Sam,Checking,$45.55,Credit,No
+03/28/2025,Savings interest,Interest,Alex,High Yield Savings,$44.86,Debit,No
+04/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+04/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+04/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+04/01/2025,Thai Palace,Dining,Sam,Checking,$70.10,Credit,No
+04/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+04/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+04/03/2025,Thai Palace,Dining,Alex,Checking,$84.47,Credit,No
+04/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+04/05/2025,Sushi bar,Dining,Sam,Checking,$58.61,Credit,No
+04/05/2025,Gas station,Petrol,Alex,Checking,$30.64,Credit,No
+04/07/2025,Kroger,Grocery,Sam,Checking,$141.00,Credit,Yes
+04/08/2025,Kroger,Grocery,Alex,Checking,$83.97,Debit,Yes
+04/09/2025,Electric,Utility,Sam,Checking,$125.19,Debit,Yes
+04/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+04/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+04/12/2025,Chipotle,Dining,Alex,Checking,$78.05,Credit,No
+04/14/2025,Pizza night,Dining,Alex,Checking,$69.66,Credit,No
+04/14/2025,Amazon,Shopping,Alex,Checking,$19.06,Credit,No
+04/14/2025,Tax payment,Taxes,Sam,Checking,$562.99,Check,No
+04/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+04/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+04/15/2025,Whole Foods,Grocery,Sam,Checking,$46.68,Credit,Yes
+04/17/2025,Haircut,Personal Care,Alex,Checking,$51.73,Cash,No
+04/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+04/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+04/20/2025,Chipotle,Dining,Sam,Checking,$78.01,Credit,No
+04/24/2025,Coffee shop,Dining,Sam,Checking,$38.91,Credit,No
+04/26/2025,Costco,Grocery,Sam,Checking,$142.28,Credit,Yes
+04/26/2025,Whole Foods,Grocery,Sam,Checking,$72.58,Debit,Yes
+04/26/2025,Thai Palace,Dining,Sam,Checking,$76.45,Credit,No
+04/26/2025,Gas station,Petrol,Alex,Checking,$45.80,Credit,No
+04/28/2025,Savings interest,Interest,Alex,High Yield Savings,$47.90,Debit,No
+05/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+05/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+05/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+05/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+05/02/2025,Whole Foods,Grocery,Sam,Checking,$131.06,Debit,Yes
+05/02/2025,Chipotle,Dining,Sam,Checking,$51.25,Credit,No
+05/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+05/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+05/06/2025,Costco,Grocery,Sam,Checking,$124.77,Credit,Yes
+05/08/2025,Gas station,Petrol,Sam,Checking,$57.68,Credit,No
+05/09/2025,Electric,Utility,Sam,Checking,$108.10,Debit,Yes
+05/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+05/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+05/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+05/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+05/17/2025,Sushi bar,Dining,Alex,Checking,$61.34,Credit,No
+05/17/2025,Gas station,Petrol,Sam,Checking,$45.23,Credit,No
+05/18/2025,Trader Joe's,Grocery,Sam,Checking,$133.94,Debit,Yes
+05/18/2025,Chipotle,Dining,Alex,Checking,$22.73,Credit,No
+05/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+05/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+05/25/2025,Chipotle,Dining,Sam,Checking,$33.07,Credit,No
+05/27/2025,Costco,Grocery,Alex,Checking,$110.91,Credit,Yes
+05/27/2025,Hardware store,Shopping,Alex,Checking,$75.41,Credit,No
+05/28/2025,Savings interest,Interest,Alex,High Yield Savings,$50.95,Debit,No
+05/28/2025,Kroger,Grocery,Alex,Checking,$123.24,Credit,Yes
+06/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+06/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+06/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+06/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+06/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+06/03/2025,Pizza night,Dining,Alex,Checking,$69.57,Credit,No
+06/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+06/05/2025,Whole Foods,Grocery,Alex,Checking,$175.29,Credit,Yes
+06/05/2025,Coffee shop,Dining,Sam,Checking,$39.26,Credit,No
+06/08/2025,Kroger,Grocery,Alex,Checking,$65.84,Debit,Yes
+06/09/2025,Electric,Utility,Sam,Checking,$92.12,Debit,Yes
+06/09/2025,Chipotle,Dining,Alex,Checking,$28.82,Credit,No
+06/11/2025,Kroger,Grocery,Alex,Checking,$86.71,Credit,Yes
+06/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+06/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+06/14/2025,Gas station,Petrol,Alex,Checking,$38.07,Credit,No
+06/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+06/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+06/18/2025,Sushi bar,Dining,Sam,Checking,$61.93,Credit,No
+06/18/2025,Flights,Travel,Alex,Checking,$620.65,Credit,Yes
+06/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+06/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+06/20/2025,Pizza night,Dining,Alex,Checking,$16.69,Credit,No
+06/22/2025,Costco,Grocery,Alex,Checking,$137.42,Debit,Yes
+06/23/2025,Chipotle,Dining,Sam,Checking,$33.53,Credit,No
+06/24/2025,Trader Joe's,Grocery,Sam,Checking,$163.32,Credit,Yes
+06/24/2025,Whole Foods,Grocery,Alex,Checking,$84.01,Debit,Yes
+06/26/2025,Trader Joe's,Grocery,Alex,Checking,$171.23,Debit,Yes
+06/26/2025,Thai Palace,Dining,Alex,Checking,$14.47,Credit,No
+06/28/2025,Savings interest,Interest,Alex,High Yield Savings,$54.01,Debit,No
+07/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+07/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+07/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+07/01/2025,Sushi bar,Dining,Alex,Checking,$47.60,Credit,No
+07/01/2025,Gas station,Petrol,Alex,Checking,$48.76,Credit,No
+07/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+07/02/2025,Costco,Grocery,Alex,Checking,$170.18,Debit,Yes
+07/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+07/03/2025,Whole Foods,Grocery,Alex,Checking,$100.80,Debit,Yes
+07/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+07/08/2025,Coffee shop,Dining,Alex,Checking,$58.69,Credit,No
+07/08/2025,Pizza night,Dining,Alex,Checking,$72.09,Credit,No
+07/09/2025,Electric,Utility,Sam,Checking,$75.86,Debit,Yes
+07/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+07/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+07/12/2025,Chipotle,Dining,Sam,Checking,$10.85,Credit,No
+07/12/2025,Gas station,Petrol,Alex,Checking,$55.11,Credit,No
+07/13/2025,Sushi bar,Dining,Sam,Checking,$60.96,Credit,No
+07/14/2025,Amazon,Shopping,Alex,Checking,$27.25,Credit,No
+07/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+07/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+07/17/2025,Costco,Grocery,Alex,Checking,$175.54,Debit,Yes
+07/17/2025,Costco,Grocery,Sam,Checking,$99.62,Credit,Yes
+07/18/2025,Kroger,Grocery,Sam,Checking,$125.15,Credit,Yes
+07/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+07/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+07/21/2025,Coffee shop,Dining,Sam,Checking,$50.03,Credit,No
+07/24/2025,Gas station,Petrol,Alex,Checking,$42.14,Credit,No
+07/27/2025,Hardware store,Shopping,Sam,Checking,$101.82,Credit,No
+07/28/2025,Savings interest,Interest,Alex,High Yield Savings,$57.08,Debit,No
+08/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+08/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+08/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+08/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+08/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+08/03/2025,Kroger,Grocery,Sam,Checking,$107.90,Credit,Yes
+08/03/2025,Target,Shopping,Alex,Checking,$34.30,Credit,No
+08/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+08/06/2025,Whole Foods,Grocery,Sam,Checking,$35.53,Debit,Yes
+08/07/2025,Whole Foods,Grocery,Alex,Checking,$35.15,Debit,Yes
+08/08/2025,Trader Joe's,Grocery,Alex,Checking,$73.30,Credit,Yes
+08/09/2025,Electric,Utility,Sam,Checking,$73.17,Debit,Yes
+08/10/2025,Pizza night,Dining,Alex,Checking,$14.51,Credit,No
+08/11/2025,Whole Foods,Grocery,Alex,Checking,$39.99,Debit,Yes
+08/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+08/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+08/13/2025,Sushi bar,Dining,Alex,Checking,$38.34,Credit,No
+08/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+08/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+08/17/2025,Thai Palace,Dining,Sam,Checking,$66.85,Credit,No
+08/17/2025,Gas station,Petrol,Sam,Checking,$52.02,Credit,No
+08/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+08/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+08/20/2025,Thai Palace,Dining,Alex,Checking,$71.51,Credit,No
+08/24/2025,Coffee shop,Dining,Alex,Checking,$29.88,Credit,No
+08/25/2025,Gas station,Petrol,Alex,Checking,$54.79,Credit,No
+08/26/2025,Gas station,Petrol,Alex,Checking,$57.30,Credit,No
+08/28/2025,Savings interest,Interest,Alex,High Yield Savings,$60.16,Debit,No
+09/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+09/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+09/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+09/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+09/02/2025,Coffee shop,Dining,Sam,Checking,$82.88,Credit,No
+09/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+09/04/2025,Thai Palace,Dining,Sam,Checking,$30.40,Credit,No
+09/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+09/08/2025,Kroger,Grocery,Sam,Checking,$157.60,Credit,Yes
+09/09/2025,Electric,Utility,Sam,Checking,$77.34,Debit,Yes
+09/09/2025,Trader Joe's,Grocery,Sam,Checking,$69.04,Credit,Yes
+09/10/2025,Gas station,Petrol,Sam,Checking,$43.98,Credit,No
+09/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+09/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+09/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+09/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+09/16/2025,Whole Foods,Grocery,Alex,Checking,$101.26,Credit,Yes
+09/16/2025,Whole Foods,Grocery,Alex,Checking,$124.46,Credit,Yes
+09/18/2025,Trader Joe's,Grocery,Alex,Checking,$125.80,Credit,Yes
+09/18/2025,Gas station,Petrol,Alex,Checking,$39.35,Credit,No
+09/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+09/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+09/20/2025,Thai Palace,Dining,Sam,Checking,$27.55,Credit,No
+09/24/2025,Trader Joe's,Grocery,Alex,Checking,$143.13,Debit,Yes
+09/24/2025,Pizza night,Dining,Alex,Checking,$8.96,Credit,No
+09/25/2025,Gas station,Petrol,Alex,Checking,$59.80,Credit,No
+09/28/2025,Savings interest,Interest,Alex,High Yield Savings,$63.25,Debit,No
+10/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+10/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+10/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+10/01/2025,Kroger,Grocery,Sam,Checking,$93.79,Credit,Yes
+10/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+10/02/2025,Gas station,Petrol,Sam,Checking,$49.05,Credit,No
+10/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+10/03/2025,Kroger,Grocery,Sam,Checking,$91.09,Credit,Yes
+10/03/2025,Trader Joe's,Grocery,Alex,Checking,$143.39,Debit,Yes
+10/03/2025,Coffee shop,Dining,Sam,Checking,$84.91,Credit,No
+10/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+10/07/2025,Chipotle,Dining,Sam,Checking,$27.50,Credit,No
+10/08/2025,Kroger,Grocery,Sam,Checking,$92.14,Credit,Yes
+10/08/2025,Clothing store,Shopping,Sam,Checking,$89.09,Credit,No
+10/09/2025,Electric,Utility,Sam,Checking,$71.23,Debit,Yes
+10/11/2025,Pizza night,Dining,Sam,Checking,$17.24,Credit,No
+10/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+10/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+10/12/2025,Costco,Grocery,Sam,Checking,$163.60,Debit,Yes
+10/12/2025,Haircut,Personal Care,Sam,Checking,$55.95,Cash,No
+10/14/2025,Whole Foods,Grocery,Sam,Checking,$80.83,Debit,Yes
+10/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+10/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+10/19/2025,Chipotle,Dining,Sam,Checking,$79.26,Credit,No
+10/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+10/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+10/28/2025,Savings interest,Interest,Alex,High Yield Savings,$66.35,Debit,No
+10/28/2025,Gas station,Petrol,Alex,Checking,$38.42,Credit,No
+11/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+11/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+11/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+11/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+11/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+11/03/2025,Costco,Grocery,Sam,Checking,$114.81,Debit,Yes
+11/03/2025,Thai Palace,Dining,Sam,Checking,$50.80,Credit,No
+11/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+11/05/2025,Amazon,Shopping,Alex,Checking,$54.30,Credit,No
+11/06/2025,Kroger,Grocery,Sam,Checking,$84.83,Debit,Yes
+11/07/2025,Coffee shop,Dining,Sam,Checking,$34.04,Credit,No
+11/08/2025,Hardware store,Shopping,Sam,Checking,$108.64,Credit,No
+11/09/2025,Electric,Utility,Sam,Checking,$126.84,Debit,Yes
+11/09/2025,Whole Foods,Grocery,Sam,Checking,$130.12,Debit,Yes
+11/11/2025,Kroger,Grocery,Sam,Checking,$55.24,Credit,Yes
+11/11/2025,Thai Palace,Dining,Sam,Checking,$27.89,Credit,No
+11/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+11/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+11/13/2025,Costco,Grocery,Alex,Checking,$42.17,Debit,Yes
+11/14/2025,Coffee shop,Dining,Sam,Checking,$65.43,Credit,No
+11/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+11/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+11/15/2025,Costco,Grocery,Sam,Checking,$105.41,Credit,Yes
+11/16/2025,Kroger,Grocery,Alex,Checking,$59.26,Credit,Yes
+11/16/2025,Gas station,Petrol,Sam,Checking,$47.23,Credit,No
+11/19/2025,Thai Palace,Dining,Alex,Checking,$65.72,Credit,No
+11/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+11/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+11/28/2025,Savings interest,Interest,Alex,High Yield Savings,$69.47,Debit,No
+12/01/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+12/01/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+12/01/2025,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+12/01/2025,Costco,Grocery,Alex,Checking,$117.56,Credit,Yes
+12/02/2025,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+12/03/2025,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+12/03/2025,Clothing store,Shopping,Alex,Checking,$111.77,Credit,No
+12/04/2025,Chipotle,Dining,Alex,Checking,$31.13,Credit,No
+12/05/2025,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+12/05/2025,Trader Joe's,Grocery,Sam,Checking,$137.88,Debit,Yes
+12/05/2025,Pizza night,Dining,Sam,Checking,$61.79,Credit,No
+12/07/2025,Gas station,Petrol,Sam,Checking,$56.55,Credit,No
+12/08/2025,Gas station,Petrol,Alex,Checking,$58.82,Credit,No
+12/09/2025,Electric,Utility,Sam,Checking,$91.84,Debit,Yes
+12/10/2025,Coffee shop,Dining,Sam,Checking,$81.84,Credit,No
+12/11/2025,Hardware store,Shopping,Sam,Checking,$113.97,Credit,No
+12/12/2025,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+12/12/2025,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+12/12/2025,Amazon,Shopping,Sam,Checking,$19.94,Credit,No
+12/15/2025,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+12/15/2025,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+12/15/2025,Costco,Grocery,Alex,Checking,$67.45,Credit,Yes
+12/17/2025,Trader Joe's,Grocery,Sam,Checking,$47.33,Credit,Yes
+12/18/2025,Flights,Travel,Alex,Checking,$501.95,Credit,Yes
+12/19/2025,Kroger,Grocery,Alex,Checking,$45.60,Debit,Yes
+12/19/2025,Thai Palace,Dining,Sam,Checking,$28.09,Credit,No
+12/20/2025,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+12/20/2025,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+12/21/2025,Thai Palace,Dining,Sam,Checking,$48.52,Credit,No
+12/23/2025,Gas station,Petrol,Sam,Checking,$31.66,Credit,No
+12/26/2025,Sushi bar,Dining,Alex,Checking,$8.81,Credit,No
+12/26/2025,Haircut,Personal Care,Sam,Checking,$50.87,Cash,No
+12/28/2025,Savings interest,Interest,Alex,High Yield Savings,$72.59,Debit,No
+01/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+01/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+01/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+01/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+01/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+01/03/2026,Thai Palace,Dining,Sam,Checking,$22.68,Credit,No
+01/03/2026,Gas station,Petrol,Sam,Checking,$42.61,Credit,No
+01/04/2026,Gas station,Petrol,Alex,Checking,$41.40,Credit,No
+01/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+01/09/2026,Electric,Utility,Sam,Checking,$84.37,Debit,Yes
+01/10/2026,Costco,Grocery,Alex,Checking,$102.44,Debit,Yes
+01/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+01/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+01/13/2026,Coffee shop,Dining,Sam,Checking,$64.42,Credit,No
+01/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+01/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+01/15/2026,Thai Palace,Dining,Alex,Checking,$8.22,Credit,No
+01/16/2026,Amazon,Shopping,Sam,Checking,$93.52,Credit,No
+01/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+01/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+01/20/2026,Costco,Grocery,Alex,Checking,$105.33,Credit,Yes
+01/20/2026,Costco,Grocery,Sam,Checking,$42.88,Credit,Yes
+01/20/2026,Costco,Grocery,Sam,Checking,$42.52,Credit,Yes
+01/21/2026,Sushi bar,Dining,Sam,Checking,$10.46,Credit,No
+01/22/2026,Coffee shop,Dining,Sam,Checking,$83.84,Credit,No
+01/25/2026,Whole Foods,Grocery,Alex,Checking,$173.03,Debit,Yes
+01/27/2026,Hardware store,Shopping,Alex,Checking,$22.14,Credit,No
+01/28/2026,Savings interest,Interest,Alex,High Yield Savings,$75.73,Debit,No
+02/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+02/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+02/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+02/01/2026,Costco,Grocery,Alex,Checking,$103.90,Debit,Yes
+02/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+02/02/2026,Kroger,Grocery,Alex,Checking,$102.29,Credit,Yes
+02/02/2026,Gas station,Petrol,Sam,Checking,$46.58,Credit,No
+02/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+02/04/2026,Gas station,Petrol,Alex,Checking,$37.95,Credit,No
+02/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+02/09/2026,Electric,Utility,Sam,Checking,$92.63,Debit,Yes
+02/09/2026,Costco,Grocery,Alex,Checking,$165.29,Debit,Yes
+02/09/2026,Whole Foods,Grocery,Sam,Checking,$78.12,Credit,Yes
+02/11/2026,Pizza night,Dining,Sam,Checking,$35.86,Credit,No
+02/11/2026,Gas station,Petrol,Alex,Checking,$59.41,Credit,No
+02/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+02/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+02/12/2026,Whole Foods,Grocery,Sam,Checking,$173.86,Credit,Yes
+02/13/2026,Thai Palace,Dining,Alex,Checking,$39.40,Credit,No
+02/14/2026,Haircut,Personal Care,Sam,Checking,$59.60,Cash,No
+02/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+02/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+02/16/2026,Trader Joe's,Grocery,Sam,Checking,$70.96,Debit,Yes
+02/16/2026,Thai Palace,Dining,Alex,Checking,$69.80,Credit,No
+02/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+02/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+02/24/2026,Pizza night,Dining,Alex,Checking,$54.76,Credit,No
+02/25/2026,Kroger,Grocery,Sam,Checking,$167.46,Debit,Yes
+02/26/2026,Sushi bar,Dining,Alex,Checking,$47.42,Credit,No
+02/28/2026,Savings interest,Interest,Alex,High Yield Savings,$78.88,Debit,No
+03/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+03/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+03/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+03/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+03/02/2026,Chipotle,Dining,Alex,Checking,$44.56,Credit,No
+03/02/2026,Pizza night,Dining,Alex,Checking,$17.18,Credit,No
+03/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+03/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+03/06/2026,Costco,Grocery,Alex,Checking,$57.23,Credit,Yes
+03/07/2026,Sushi bar,Dining,Alex,Checking,$79.62,Credit,No
+03/08/2026,Costco,Grocery,Sam,Checking,$101.83,Credit,Yes
+03/09/2026,Electric,Utility,Sam,Checking,$138.05,Debit,Yes
+03/09/2026,Chipotle,Dining,Alex,Checking,$57.08,Credit,No
+03/09/2026,Gas station,Petrol,Alex,Checking,$47.98,Credit,No
+03/11/2026,Trader Joe's,Grocery,Sam,Checking,$71.49,Credit,Yes
+03/11/2026,Gas station,Petrol,Alex,Checking,$31.32,Credit,No
+03/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+03/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+03/12/2026,Whole Foods,Grocery,Sam,Checking,$63.88,Credit,Yes
+03/12/2026,Sushi bar,Dining,Alex,Checking,$42.58,Credit,No
+03/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+03/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+03/17/2026,Thai Palace,Dining,Alex,Checking,$58.31,Credit,No
+03/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+03/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+03/23/2026,Sushi bar,Dining,Sam,Checking,$24.76,Credit,No
+03/24/2026,Trader Joe's,Grocery,Sam,Checking,$77.60,Debit,Yes
+03/27/2026,Thai Palace,Dining,Sam,Checking,$78.41,Credit,No
+03/27/2026,Target,Shopping,Sam,Checking,$74.30,Credit,No
+03/28/2026,Savings interest,Interest,Alex,High Yield Savings,$82.04,Debit,No
+04/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+04/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+04/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+04/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+04/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+04/03/2026,Coffee shop,Dining,Sam,Checking,$43.49,Credit,No
+04/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+04/05/2026,Coffee shop,Dining,Alex,Checking,$52.11,Credit,No
+04/06/2026,Thai Palace,Dining,Alex,Checking,$11.98,Credit,No
+04/07/2026,Trader Joe's,Grocery,Sam,Checking,$114.47,Credit,Yes
+04/09/2026,Electric,Utility,Sam,Checking,$113.47,Debit,Yes
+04/10/2026,Whole Foods,Grocery,Sam,Checking,$95.38,Debit,Yes
+04/10/2026,Gas station,Petrol,Alex,Checking,$45.63,Credit,No
+04/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+04/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+04/13/2026,Coffee shop,Dining,Alex,Checking,$80.53,Credit,No
+04/14/2026,Trader Joe's,Grocery,Sam,Checking,$131.28,Credit,Yes
+04/14/2026,Whole Foods,Grocery,Sam,Checking,$95.59,Credit,Yes
+04/14/2026,Thai Palace,Dining,Sam,Checking,$16.74,Credit,No
+04/14/2026,Tax payment,Taxes,Sam,Checking,$818.65,Check,No
+04/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+04/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+04/16/2026,Haircut,Personal Care,Alex,Checking,$35.56,Cash,No
+04/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+04/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+04/21/2026,Trader Joe's,Grocery,Alex,Checking,$92.68,Debit,Yes
+04/24/2026,Gas station,Petrol,Alex,Checking,$34.38,Credit,No
+04/28/2026,Savings interest,Interest,Alex,High Yield Savings,$85.21,Debit,No
+05/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+05/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+05/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+05/01/2026,Sushi bar,Dining,Sam,Checking,$43.83,Credit,No
+05/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+05/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+05/03/2026,Gas station,Petrol,Sam,Checking,$53.33,Credit,No
+05/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+05/05/2026,Pizza night,Dining,Sam,Checking,$36.13,Credit,No
+05/08/2026,Costco,Grocery,Alex,Checking,$163.16,Credit,Yes
+05/08/2026,Coffee shop,Dining,Sam,Checking,$58.73,Credit,No
+05/09/2026,Electric,Utility,Sam,Checking,$73.04,Debit,Yes
+05/11/2026,Trader Joe's,Grocery,Sam,Checking,$47.51,Credit,Yes
+05/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+05/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+05/13/2026,Costco,Grocery,Sam,Checking,$87.09,Credit,Yes
+05/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+05/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+05/15/2026,Sushi bar,Dining,Sam,Checking,$21.76,Credit,No
+05/15/2026,Sushi bar,Dining,Sam,Checking,$72.41,Credit,No
+05/17/2026,Haircut,Personal Care,Sam,Checking,$47.85,Cash,No
+05/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+05/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+05/21/2026,Costco,Grocery,Sam,Checking,$124.14,Credit,Yes
+05/22/2026,Whole Foods,Grocery,Alex,Checking,$91.53,Debit,Yes
+05/26/2026,Coffee shop,Dining,Sam,Checking,$16.24,Credit,No
+05/26/2026,Coffee shop,Dining,Alex,Checking,$11.13,Credit,No
+05/27/2026,Kroger,Grocery,Alex,Checking,$116.99,Credit,Yes
+05/28/2026,Savings interest,Interest,Alex,High Yield Savings,$88.39,Debit,No
+05/28/2026,Pizza night,Dining,Sam,Checking,$31.73,Credit,No
+06/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+06/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+06/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+06/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+06/02/2026,Pizza night,Dining,Sam,Checking,$50.75,Credit,No
+06/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+06/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+06/06/2026,Coffee shop,Dining,Alex,Checking,$57.02,Credit,No
+06/07/2026,Whole Foods,Grocery,Alex,Checking,$81.27,Credit,Yes
+06/09/2026,Electric,Utility,Sam,Checking,$124.90,Debit,Yes
+06/09/2026,Pizza night,Dining,Sam,Checking,$20.99,Credit,No
+06/10/2026,Costco,Grocery,Alex,Checking,$44.50,Debit,Yes
+06/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+06/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+06/12/2026,Gas station,Petrol,Sam,Checking,$41.27,Credit,No
+06/12/2026,Gas station,Petrol,Alex,Checking,$40.81,Credit,No
+06/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+06/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+06/18/2026,Flights,Travel,Alex,Checking,$370.70,Credit,Yes
+06/19/2026,Chipotle,Dining,Sam,Checking,$84.46,Credit,No
+06/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+06/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+06/20/2026,Whole Foods,Grocery,Alex,Checking,$81.96,Debit,Yes
+06/26/2026,Pizza night,Dining,Alex,Checking,$67.16,Credit,No
+06/27/2026,Kroger,Grocery,Alex,Checking,$71.85,Debit,Yes
+06/28/2026,Savings interest,Interest,Alex,High Yield Savings,$91.59,Debit,No
+06/28/2026,Trader Joe's,Grocery,Alex,Checking,$63.09,Debit,Yes
+06/28/2026,Gas station,Petrol,Sam,Checking,$52.14,Credit,No
+07/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+07/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+07/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+07/01/2026,Trader Joe's,Grocery,Alex,Checking,$117.23,Debit,Yes
+07/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+07/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+07/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+07/05/2026,Kroger,Grocery,Alex,Checking,$123.82,Credit,Yes
+07/09/2026,Electric,Utility,Sam,Checking,$122.05,Debit,Yes
+07/10/2026,Whole Foods,Grocery,Sam,Checking,$127.69,Debit,Yes
+07/10/2026,Sushi bar,Dining,Alex,Checking,$23.72,Credit,No
+07/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+07/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+07/13/2026,Clothing store,Shopping,Alex,Checking,$23.14,Credit,No
+07/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+07/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+07/17/2026,Pizza night,Dining,Alex,Checking,$39.82,Credit,No
+07/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+07/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+07/20/2026,Kroger,Grocery,Sam,Checking,$109.34,Credit,Yes
+07/20/2026,Coffee shop,Dining,Alex,Checking,$18.38,Credit,No
+07/21/2026,Gas station,Petrol,Alex,Checking,$56.14,Credit,No
+07/24/2026,Trader Joe's,Grocery,Alex,Checking,$67.14,Debit,Yes
+07/26/2026,Thai Palace,Dining,Alex,Checking,$42.72,Credit,No
+07/27/2026,Clothing store,Shopping,Sam,Checking,$102.27,Credit,No
+07/28/2026,Savings interest,Interest,Alex,High Yield Savings,$94.79,Debit,No
+08/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+08/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+08/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+08/01/2026,Trader Joe's,Grocery,Alex,Checking,$112.07,Debit,Yes
+08/01/2026,Costco,Grocery,Alex,Checking,$94.91,Debit,Yes
+08/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+08/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+08/03/2026,Coffee shop,Dining,Alex,Checking,$25.40,Credit,No
+08/04/2026,Pizza night,Dining,Alex,Checking,$57.59,Credit,No
+08/04/2026,Pizza night,Dining,Sam,Checking,$62.80,Credit,No
+08/04/2026,Haircut,Personal Care,Alex,Checking,$37.07,Cash,No
+08/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+08/06/2026,Costco,Grocery,Alex,Checking,$43.46,Credit,Yes
+08/07/2026,Chipotle,Dining,Alex,Checking,$21.07,Credit,No
+08/07/2026,Gas station,Petrol,Sam,Checking,$39.86,Credit,No
+08/08/2026,Thai Palace,Dining,Alex,Checking,$65.45,Credit,No
+08/08/2026,Gas station,Petrol,Sam,Checking,$57.23,Credit,No
+08/09/2026,Electric,Utility,Sam,Checking,$104.50,Debit,Yes
+08/09/2026,Sushi bar,Dining,Sam,Checking,$60.80,Credit,No
+08/11/2026,New laptop,Shopping,Sam,Checking,"$1,499.00",Credit,No
+08/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+08/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+08/13/2026,Target,Shopping,Alex,Checking,$35.97,Credit,No
+08/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+08/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+08/16/2026,Target,Shopping,Alex,Checking,$78.40,Credit,No
+08/17/2026,Pizza night,Dining,Sam,Checking,$57.43,Credit,No
+08/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+08/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+08/24/2026,Kroger,Grocery,Alex,Checking,$89.40,Debit,Yes
+08/24/2026,Amazon,Shopping,Sam,Checking,$129.43,Credit,No
+08/27/2026,Costco,Grocery,Sam,Checking,$44.25,Credit,Yes
+08/28/2026,Savings interest,Interest,Alex,High Yield Savings,$98.01,Debit,No
+09/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+09/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+09/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+09/01/2026,Trader Joe's,Grocery,Alex,Checking,$135.43,Credit,Yes
+09/01/2026,Pizza night,Dining,Sam,Checking,$79.62,Credit,No
+09/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+09/02/2026,Pizza night,Dining,Sam,Checking,$67.23,Credit,No
+09/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+09/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+09/06/2026,Hardware store,Shopping,Alex,Checking,$90.92,Credit,No
+09/07/2026,Trader Joe's,Grocery,Sam,Checking,$50.53,Credit,Yes
+09/07/2026,Trader Joe's,Grocery,Alex,Checking,$39.99,Credit,Yes
+09/07/2026,Gas station,Petrol,Alex,Checking,$47.24,Credit,No
+09/09/2026,Electric,Utility,Sam,Checking,$79.93,Debit,Yes
+09/10/2026,Pizza night,Dining,Sam,Checking,$40.63,Credit,No
+09/10/2026,Target,Shopping,Alex,Checking,$65.43,Credit,No
+09/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+09/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+09/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+09/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+09/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+09/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+09/20/2026,Sushi bar,Dining,Sam,Checking,$73.56,Credit,No
+09/20/2026,Chipotle,Dining,Sam,Checking,$10.41,Credit,No
+09/23/2026,Trader Joe's,Grocery,Alex,Checking,$44.54,Debit,Yes
+09/23/2026,Gas station,Petrol,Alex,Checking,$46.14,Credit,No
+09/23/2026,Haircut,Personal Care,Alex,Checking,$58.85,Cash,No
+09/25/2026,Gas station,Petrol,Alex,Checking,$40.40,Credit,No
+09/27/2026,Whole Foods,Grocery,Sam,Checking,$49.48,Credit,Yes
+09/28/2026,Savings interest,Interest,Alex,High Yield Savings,$101.23,Debit,No
+10/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+10/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+10/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+10/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+10/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+10/04/2026,Thai Palace,Dining,Sam,Checking,$19.62,Credit,No
+10/04/2026,Clothing store,Shopping,Alex,Checking,$143.36,Credit,No
+10/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+10/08/2026,Pizza night,Dining,Sam,Checking,$20.39,Credit,No
+10/09/2026,Electric,Utility,Sam,Checking,$111.48,Debit,Yes
+10/09/2026,Costco,Grocery,Sam,Checking,$153.21,Credit,Yes
+10/09/2026,Amazon,Shopping,Alex,Checking,$107.51,Credit,No
+10/11/2026,Thai Palace,Dining,Sam,Checking,$83.09,Credit,No
+10/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+10/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+10/12/2026,Costco,Grocery,Sam,Checking,$73.16,Credit,Yes
+10/12/2026,Whole Foods,Grocery,Alex,Checking,$160.86,Debit,Yes
+10/13/2026,Trader Joe's,Grocery,Sam,Checking,$163.83,Credit,Yes
+10/13/2026,Costco,Grocery,Sam,Checking,$53.40,Credit,Yes
+10/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+10/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+10/15/2026,Thai Palace,Dining,Alex,Checking,$28.60,Credit,No
+10/15/2026,Target,Shopping,Alex,Checking,$72.86,Credit,No
+10/16/2026,Costco,Grocery,Alex,Checking,$171.11,Credit,Yes
+10/16/2026,Trader Joe's,Grocery,Sam,Checking,$86.56,Debit,Yes
+10/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+10/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+10/23/2026,Pizza night,Dining,Alex,Checking,$17.71,Credit,No
+10/24/2026,Pizza night,Dining,Alex,Checking,$43.66,Credit,No
+10/24/2026,Chipotle,Dining,Alex,Checking,$82.10,Credit,No
+10/25/2026,Sushi bar,Dining,Alex,Checking,$63.70,Credit,No
+10/26/2026,Gas station,Petrol,Sam,Checking,$52.00,Credit,No
+10/28/2026,Savings interest,Interest,Alex,High Yield Savings,$104.47,Debit,No
+11/01/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+11/01/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+11/01/2026,Rent,Housing,Alex,Checking,"$1,950.00",Check,Yes
+11/02/2026,Gym membership,Health & Fitness,Alex,Checking,$45.00,Credit,No
+11/03/2026,Internet,Internet,Sam,Checking,$65.00,Credit,Yes
+11/04/2026,Chipotle,Dining,Sam,Checking,$49.84,Credit,No
+11/05/2026,Phone plan,Phone,Alex,Checking,$80.00,Credit,No
+11/06/2026,Thai Palace,Dining,Sam,Checking,$15.78,Credit,No
+11/09/2026,Electric,Utility,Sam,Checking,$118.54,Debit,Yes
+11/09/2026,Trader Joe's,Grocery,Sam,Checking,$70.15,Debit,Yes
+11/12/2026,Netflix,Entertainment,Sam,Checking,$15.49,Credit,Yes
+11/12/2026,Spotify,Entertainment,Alex,Checking,$11.99,Credit,No
+11/13/2026,Gas station,Petrol,Alex,Checking,$51.87,Credit,No
+11/13/2026,Target,Shopping,Alex,Checking,$25.90,Credit,No
+11/14/2026,Coffee shop,Dining,Alex,Checking,$84.25,Credit,No
+11/15/2026,Paycheck,Income,Alex,Checking,"$1,950.00",Debit,No
+11/15/2026,Paycheck,Income,Sam,Checking,"$1,700.00",Debit,No
+11/15/2026,Trader Joe's,Grocery,Sam,Checking,$110.15,Credit,Yes
+11/17/2026,Chipotle,Dining,Sam,Checking,$48.17,Credit,No
+11/19/2026,Coffee shop,Dining,Alex,Checking,$63.23,Credit,No
+11/20/2026,Transfer to savings,Transfer Out,Alex,Checking,$800.00,Debit,No
+11/20/2026,Transfer from checking,Transfer In,Alex,High Yield Savings,$800.00,Debit,No
+11/20/2026,Kroger,Grocery,Alex,Checking,$142.44,Debit,Yes
+11/21/2026,Whole Foods,Grocery,Sam,Checking,$38.21,Debit,Yes
+11/21/2026,Target,Shopping,Sam,Checking,$54.78,Credit,No
+11/22/2026,Costco,Grocery,Alex,Checking,$100.82,Debit,Yes
+11/23/2026,Kroger,Grocery,Alex,Checking,$131.84,Credit,Yes
+11/23/2026,Costco,Grocery,Sam,Checking,$158.17,Debit,Yes
+11/25/2026,Chipotle,Dining,Sam,Checking,$72.05,Credit,No
+11/28/2026,Savings interest,Interest,Alex,High Yield Savings,$107.73,Debit,No

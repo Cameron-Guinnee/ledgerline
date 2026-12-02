@@ -1,29 +1,18 @@
 import datetime
 import streamlit as st
-from portfolio_utils import (
-    ASSET_TYPES, TRANSACTION_TYPES, get_portfolio_worksheet,
-    append_portfolio_transaction,
-)
+from config import load_config
+from data_sources import DataSourceError, append_row
+from portfolio_utils import ASSET_TYPES, TRANSACTION_TYPES
 
 
 def add_transaction_tab() -> None:
-    ws = get_portfolio_worksheet()
-    if ws is None:
-        st.error(
-            "Portfolio sheet not configured. Add `[connections.portfolio_gsheets]` "
-            "to your `.streamlit/secrets.toml` file."
+    source = load_config().portfolio
+    if source is None or not source.writable:
+        st.info(
+            "Adding transactions needs write access to your portfolio Google Sheet. "
+            "Connect it with a service account (see the README's setup section), "
+            "then this form will appear."
         )
-        with st.expander("Configuration example"):
-            st.code(
-                """
-[connections.portfolio_gsheets]
-type = "service_account"
-spreadsheet = "https://docs.google.com/spreadsheets/d/<YOUR_SHEET_ID>/edit"
-worksheet = 0
-# ... service account credential fields ...
-""",
-                language="toml",
-            )
         return
 
     with st.form("add_portfolio_transaction", clear_on_submit=False, border=False):
@@ -87,11 +76,11 @@ worksheet = 0
                 round(computed_total, 2),
                 notes,
             ]
-            if append_portfolio_transaction(row):
+            try:
+                append_row(source, row)
                 st.toast(":green[Transaction added!]", icon="🎉")
-                st.cache_data.clear()
-            else:
-                st.toast(":red[Something went wrong. Check your sheet permissions.]", icon="❌")
+            except DataSourceError as e:
+                st.error(str(e))
 
     if cleared:
         st.rerun()

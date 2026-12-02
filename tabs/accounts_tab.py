@@ -1,7 +1,7 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from utils import get_account_apy_config, get_interest_categories
+from config import load_config
 
 INFLOW_CATEGORIES_DEFAULT = {"Income", "Deposit", "Transfer In"}
 
@@ -148,7 +148,8 @@ def accounts_tab(df: pd.DataFrame):
     st.plotly_chart(fig, use_container_width=True)
 
     # ── APY tracking ──────────────────────────────────────────────────────
-    apy_config = get_account_apy_config()
+    config = load_config()
+    apy_config = config.account_apy
     if not apy_config:
         return
 
@@ -164,7 +165,7 @@ def accounts_tab(df: pd.DataFrame):
     df_all = df_all.sort_values("Date")
 
     # Find "Interest" transactions in the selected date range
-    interest_cats = get_interest_categories()
+    interest_cats = config.interest_categories
     interest_txns = df_all[df_all["Category"].isin(interest_cats)].copy()
 
     rows = []
