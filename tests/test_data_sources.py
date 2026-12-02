@@ -120,7 +120,7 @@ class TestPublicCsvUrl:
     def test_named_tab_uses_gviz(self):
         url = _public_csv_url(SourceConfig(kind="public_sheet", spreadsheet=self.URL, worksheet="My Tab"))
         assert url.startswith("https://docs.google.com/spreadsheets/d/abc123/gviz/tq?")
-        assert "sheet=My+Tab" in url and "headers=0" in url
+        assert "sheet=My+Tab" in url and "headers=1" in url
 
     def test_first_tab_uses_export(self):
         url = _public_csv_url(SourceConfig(kind="public_sheet", spreadsheet=self.URL, worksheet=0))
@@ -129,6 +129,15 @@ class TestPublicCsvUrl:
     def test_gid_in_link_is_kept(self):
         url = _public_csv_url(SourceConfig(kind="public_sheet", spreadsheet=self.URL + "#gid=42"))
         assert url.endswith("&gid=42")
+
+    def test_gid_beats_tab_name(self):
+        # The plain export returns cells as shown, so prefer it when we can.
+        url = _public_csv_url(SourceConfig(kind="public_sheet", spreadsheet=self.URL + "#gid=42", worksheet="Ledger"))
+        assert "/export?format=csv&gid=42" in url
+
+    def test_gid_in_query_string(self):
+        url = _public_csv_url(SourceConfig(kind="public_sheet", spreadsheet=self.URL + "?gid=7"))
+        assert url.endswith("&gid=7")
 
     def test_other_tab_index_needs_a_name(self):
         with pytest.raises(DataSourceError, match="name"):

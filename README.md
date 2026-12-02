@@ -106,7 +106,7 @@ With nothing configured, every page shows the fictional data in `sample_data/`, 
 
 There are three levels, from quickest to most capable. Whichever you choose, start from the templates so the columns are right: in Google Sheets, create a blank sheet, then **File → Import → Upload** [`templates/ledger_template.csv`](templates/ledger_template.csv) (and [`templates/portfolio_template.csv`](templates/portfolio_template.csv) in a second sheet or tab) and pick **Replace spreadsheet**.
 
-**A. Paste a link (read-only, no setup, nothing saved).** In the sheet, click **Share → General access → Anyone with the link (Viewer)** and copy the link. In Ledgerline, open **📂 Use your own sheet** in the sidebar and paste it. The sheet is used only for your browser session; other visitors of the same app never see it. This also works on the hosted demo.
+**A. Paste a link (read-only, no setup, nothing saved).** In the sheet, click **Share → General access → Anyone with the link (Viewer)** and copy the link. In Ledgerline, open **📂 Use your own sheet** in the sidebar and paste it. For a sheet with more than one tab, open the tab you want and copy the link from the address bar instead (it ends in `#gid=…`), so the right tab is picked. The sheet is used only for your browser session; other visitors of the same app never see it. This also works on the hosted demo.
 
 **B. Make it the default (read-only).** Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in the public-sheet form:
 
