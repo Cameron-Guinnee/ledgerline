@@ -106,19 +106,40 @@ def _api_message(exc: Exception) -> str:
 
 # ── Reading raw rows ───────────────────────────────────────────────────────
 
+def _link_gid(link: str) -> str | None:
+    """The tab id in a pasted link (…/edit#gid=123 or …?gid=123), if any."""
+    parsed = urllib.parse.urlparse(link)
+    for part in (parsed.fragment, parsed.query):
+        gid = urllib.parse.parse_qs(part).get("gid")
+        if gid and gid[0].isdigit():
+            return gid[0]
+    return None
+
+
 def _public_csv_url(source: SourceConfig) -> str:
+    """
+    CSV download URL for a link-shared sheet.
+
+    The plain export endpoint returns every cell exactly as shown, but it
+    selects tabs by numeric gid. Selecting by tab name needs the gviz
+    endpoint, which guesses one type per column and blanks cells that don't
+    match (such as the "Date" header text in a column of dates). So: use the
+    gid when the link has one, otherwise ask gviz to treat row 1 as headers so
+    it doesn't type-check them.
+    """
     sheet_id = source.sheet_id
+    gid = _link_gid(source.spreadsheet)
+    if gid is not None:
+        return f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv&gid={gid}"
     if isinstance(source.worksheet, str):
-        query = urllib.parse.urlencode({"tqx": "out:csv", "sheet": source.worksheet, "headers": 0})
+        query = urllib.parse.urlencode({"tqx": "out:csv", "sheet": source.worksheet, "headers": 1})
         return f"https://docs.google.com/spreadsheets/d/{sheet_id}/gviz/tq?{query}"
     if isinstance(source.worksheet, int) and source.worksheet != 0:
         raise DataSourceError(
             "For a sheet shared by link, set worksheet to the tab's name in quotes "
             '(e.g. worksheet = "Transactions") instead of a number.'
         )
-    gid = urllib.parse.parse_qs(urllib.parse.urlparse(source.spreadsheet).fragment).get("gid")
-    suffix = f"&gid={gid[0]}" if gid else ""
-    return f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv{suffix}"
+    return f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv"
 
 
 def _parse_csv_text(text: str) -> list[list[str]]:
@@ -245,14 +266,26 @@ def _cache_key(source: SourceConfig) -> str:
     return f"{source.kind}|{source.spreadsheet}|{source.worksheet}|{source.csv_path}"
 
 
+def _frame_from_source(source: SourceConfig, required: list[str]) -> pd.DataFrame:
+    try:
+        return rows_to_frame(read_rows(source), required)
+    except DataSourceError as e:
+        if source.kind == "public_sheet" and "header row" in str(e) and _link_gid(source.spreadsheet) is None:
+            raise DataSourceError(
+                f"{e} If the headers aren't in the first row, open that tab in your browser and "
+                "paste the link from the address bar instead (it ends in #gid=…)."
+            ) from None
+        raise
+
+
 @st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner="Loading transactions…")
 def _cached_ledger(key: str, _source: SourceConfig) -> LoadResult:
-    return clean_ledger(rows_to_frame(read_rows(_source), LEDGER_REQUIRED))
+    return clean_ledger(_frame_from_source(_source, LEDGER_REQUIRED))
 
 
 @st.cache_data(ttl=CACHE_TTL_SECONDS, show_spinner="Loading portfolio…")
 def _cached_portfolio(key: str, _source: SourceConfig) -> LoadResult:
-    return clean_portfolio(rows_to_frame(read_rows(_source), PORTFOLIO_REQUIRED))
+    return clean_portfolio(_frame_from_source(_source, PORTFOLIO_REQUIRED))
 
 
 def load_ledger(source: SourceConfig) -> LoadResult:

@@ -117,7 +117,9 @@ def render_sidebar(config: AppConfig) -> None:
             "Paste a Google Sheet shared as **Anyone with the link → Viewer**. "
             "It's read-only and only used in your browser session; other visitors never see it. "
             "Start from the [template](https://github.com/Cameron-Guinnee/ledgerline#connect-your-own-sheet) "
-            "to get the columns right."
+            "to get the columns right.\n\n"
+            "Tip: open the tab you want and copy the link from the address bar (it ends in "
+            "`#gid=…`). That picks the right tab, so you can leave Tab name blank."
         )
         _picker("ledger", config)
         st.divider()
