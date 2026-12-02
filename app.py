@@ -1,5 +1,6 @@
 import streamlit as st
 from config import load_config, show_config_issues
+from source_picker import render_sidebar
 
 st.set_page_config(
     page_title="Ledgerline",
@@ -9,7 +10,9 @@ st.set_page_config(
 
 # Settings are checked once per run, so typos show up on every page
 # instead of silently turning a feature off.
-show_config_issues(load_config())
+config = load_config()
+show_config_issues(config)
+render_sidebar(config)
 
 pg = st.navigation({
     "Ledger": [st.Page("pages/ledger.py", title="Ledger", icon="📒")],

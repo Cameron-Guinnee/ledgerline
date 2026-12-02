@@ -191,6 +191,12 @@ def _parse_source(raw: Any, where: str, c: _Collector) -> SourceConfig | None:
                         worksheet=worksheet, credentials=creds)
 
 
+def parse_source(raw: Any, where: str) -> tuple[SourceConfig | None, list[ConfigIssue]]:
+    """Check one connection's settings on their own (used for pasted sheet links)."""
+    c = _Collector()
+    return _parse_source(raw, where, c), c.issues
+
+
 def _parse_owners(raw: Any, c: _Collector) -> list[Owner]:
     where = "[[expense_tracker.owners]]"
     if raw is None:

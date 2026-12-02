@@ -2,12 +2,13 @@ import datetime
 import streamlit as st
 from config import load_config
 from data_sources import DataSourceError, append_row
+from source_picker import resolve
 from portfolio_utils import ASSET_TYPES, TRANSACTION_TYPES
 
 
 def add_transaction_tab() -> None:
-    source = load_config().portfolio
-    if source is None or not source.writable:
+    source = resolve("portfolio", load_config()).source
+    if not source.writable:
         st.info(
             "Adding transactions needs write access to your portfolio Google Sheet. "
             "Connect it with a service account (see the README's setup section), "

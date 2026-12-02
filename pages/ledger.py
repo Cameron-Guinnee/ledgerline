@@ -3,16 +3,13 @@ import streamlit as st
 import tabs
 from config import load_config
 from data_sources import DataSourceError, load_ledger, sheet_link
+from source_picker import resolve, sample_banner
 
 st.title("📒 Ledger")
 
-source = load_config().ledger
-if source is None:
-    st.info(
-        "No ledger connected yet. Add a `[connections.gsheets]` section to "
-        "`.streamlit/secrets.toml` (see the README's setup section)."
-    )
-    st.stop()
+active = resolve("ledger", load_config())
+source = active.source
+sample_banner(active)
 
 try:
     result = load_ledger(source)
