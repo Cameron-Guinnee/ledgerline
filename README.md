@@ -79,7 +79,7 @@ Combines ledger account balances with live portfolio value into a single unified
 ### Prerequisites
 
 - Python 3.11+
-- A Google Cloud service account with access to the Google Sheets API
+- A Google account, only if you want to use your own sheet
 
 ### 1. Clone the repository
 
@@ -94,48 +94,46 @@ cd Ledgerline
 pip install -r requirements.txt
 ```
 
-### 3. Configure your Google Sheets connections
+### 3. Run it with sample data
 
-Create a `.streamlit/secrets.toml` file with your service account credentials. The Ledger and Portfolio pages each use their own connection key.
+```bash
+streamlit run app.py
+```
+
+With nothing configured, every page shows the fictional data in `sample_data/`, so you can explore all the features right away. Open `http://localhost:8501`.
+
+### Connect your own sheet
+
+There are three levels, from quickest to most capable. Whichever you choose, start from the templates so the columns are right: in Google Sheets, create a blank sheet, then **File → Import → Upload** [`templates/ledger_template.csv`](templates/ledger_template.csv) (and [`templates/portfolio_template.csv`](templates/portfolio_template.csv) in a second sheet or tab) and pick **Replace spreadsheet**.
+
+**A. Paste a link (read-only, no setup, nothing saved).** In the sheet, click **Share → General access → Anyone with the link (Viewer)** and copy the link. In Ledgerline, open **📂 Use your own sheet** in the sidebar and paste it. The sheet is used only for your browser session; other visitors of the same app never see it. This also works on the hosted demo.
+
+**B. Make it the default (read-only).** Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and fill in the public-sheet form:
 
 ```toml
-# ── Ledger connection ────────────────────────────────────────────────────────
 [connections.gsheets]
-type        = "service_account"
-spreadsheet = "https://docs.google.com/spreadsheets/d/<YOUR_LEDGER_SHEET_ID>/edit"
-worksheet   = "Sheet1"   # worksheet name or 0-based index
-project_id      = "..."
-private_key_id  = "..."
-private_key     = "-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----\n"
-client_email    = "...@....iam.gserviceaccount.com"
-client_id       = "..."
-auth_uri        = "https://accounts.google.com/o/oauth2/auth"
-token_uri       = "https://oauth2.googleapis.com/token"
-
-# ── Portfolio connection (optional) ──────────────────────────────────────────
-[connections.portfolio_gsheets]
-type        = "service_account"
-spreadsheet = "https://docs.google.com/spreadsheets/d/<YOUR_PORTFOLIO_SHEET_ID>/edit"
-worksheet   = 0
-# ... same service account credential fields as above ...
-```
-
-> ⚠️ Never commit `secrets.toml` to version control — it contains sensitive credentials.
-
-**Other ways to connect.** Each connection can also point at a sheet shared as "Anyone with the link" (read-only, no credentials needed) or at a local CSV file, which is handy for trying the app with the bundled sample data:
-
-```toml
-[connections.gsheets]               # public Google Sheet (read-only)
 spreadsheet = "https://docs.google.com/spreadsheets/d/<SHEET_ID>/edit"
-worksheet   = "Transactions"         # use the tab name for public sheets
-
-[connections.portfolio_gsheets]     # local CSV (read-only)
-csv = "sample_data/portfolio.csv"
+worksheet   = "Sheet1"   # the tab's name
 ```
+
+**C. Read and write with a service account (enables Add Transaction).**
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), create a project (any name).
+2. Under **APIs & Services → Library**, enable the **Google Sheets API** and the **Google Drive API**.
+3. Under **IAM & Admin → Service Accounts**, create a service account. No roles are needed.
+4. Open it, go to **Keys → Add key → Create new key → JSON**, and download the file.
+5. In your sheet, click **Share** and add the service account's `client_email` (it ends in `iam.gserviceaccount.com`) as an **Editor**.
+6. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and paste each field from the JSON file into the service-account form, along with your sheet link and tab name.
+
+Do the same under `[connections.portfolio_gsheets]` for the portfolio sheet. Local CSV files work too (`csv = "path/to/file.csv"`).
 
 The app checks these settings when it starts. Missing fields, a malformed key or a misspelled section name are reported at the top of the page with a suggested fix, instead of a feature quietly switching off.
 
-### 4. (Optional) Configure owners, budgets, presets, and APY
+> ⚠️ `secrets.toml` is git-ignored. Never commit it: with a service account it holds a private key.
+
+> **On Streamlit Community Cloud**, paste the same TOML into the app's **Settings → Secrets** box instead of committing a file. A deployed app is one shared instance, so whatever sheet you configure there is what every visitor sees, and anyone can use Add Transaction if you give it a service account. For a public demo, leave the connections out so it shows the sample data, and let visitors paste their own sheet.
+
+### Optional: owners, budgets, presets, and APY
 
 All optional configuration lives in `secrets.toml`:
 
@@ -172,14 +170,6 @@ name = "High Yield Savings"
 apy  = 4.5
 ```
 
-### 5. Run the app
-
-```bash
-streamlit run app.py
-```
-
-The app will open in your browser at `http://localhost:8501`.
-
 ---
 
 ## 🐳 Running with Docker
@@ -199,7 +189,8 @@ docker run -p 8501:8501 ledgerline
 Ledgerline/
 ├── .streamlit/
 │   ├── config.toml           # Committed theme configuration
-│   └── secrets.toml          # Local credentials (never committed)
+│   ├── secrets.toml.example  # Every setting, documented (copy to secrets.toml)
+│   └── secrets.toml          # Your settings (git-ignored, never committed)
 ├── pages/
 │   ├── ledger.py             # Ledger page (income & expense tracking)
 │   ├── portfolio.py          # Portfolio page (investment tracking)
@@ -222,6 +213,8 @@ Ledgerline/
 │   ├── dividends_tab.py
 │   └── add_transaction_tab.py
 ├── sample_data/              # Fictional ledger and portfolio CSVs for demos
+├── templates/                # Starter sheets to import into Google Sheets
+├── source_picker.py          # Picks sample / configured / visitor's own sheet
 ├── app.py                    # Main entry point (navigation, settings check)
 ├── config.py                 # Reads and validates secrets.toml into typed settings
 ├── data_sources.py           # Loads and cleans sheet/CSV data; writes new rows

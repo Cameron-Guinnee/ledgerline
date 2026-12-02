@@ -1,0 +1,3 @@
+Date,Memo,Category,Owner,Account,Price,Payment Method,Shared
+01/01/2026,Paycheck,Income,Alex,Checking,"$2,000.00",Debit,No
+01/03/2026,Groceries,Grocery,Alex,Checking,$84.12,Credit,Yes

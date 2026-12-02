@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 from config import load_config
 from data_sources import DataSourceError, append_row
+from source_picker import resolve
 from styling import category_color_map, payment_method_color_map, payment_method_label_prefix
 
 
@@ -12,8 +13,8 @@ def _index_of(options: list, value, fallback: int = 0) -> int:
 
 def transaction_tab(df: pd.DataFrame | None = None) -> None:
     config = load_config()
-    source = config.ledger
-    if source is None or not source.writable:
+    source = resolve("ledger", config).source
+    if not source.writable:
         st.info(
             "Adding transactions needs write access to your Google Sheet. "
             "Connect the sheet with a service account (see the README's setup section), "

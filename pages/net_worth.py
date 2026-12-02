@@ -11,6 +11,7 @@ import plotly.graph_objects as go
 from config import load_config
 from data_sources import DataSourceError, load_ledger, load_portfolio
 from portfolio_utils import compute_portfolio_value_with_gaps
+from source_picker import resolve, sample_banner
 
 NW_TTL = 10 * 60
 INFLOW_CATEGORIES = {"Income", "Deposit", "Transfer In"}
@@ -51,8 +52,11 @@ with st.sidebar:
 
 # ── Load data ──────────────────────────────────────────────────────────────
 config = load_config()
-ledger_raw = _try_load(load_ledger, config.ledger, "ledger")
-port_df = _try_load(load_portfolio, config.portfolio, "portfolio")
+active_ledger = resolve("ledger", config)
+active_portfolio = resolve("portfolio", config)
+sample_banner(active_ledger if active_ledger.is_sample else active_portfolio)
+ledger_raw = _try_load(load_ledger, active_ledger.source, "ledger")
+port_df = _try_load(load_portfolio, active_portfolio.source, "portfolio")
 
 ledger_ok = ledger_raw is not None and not ledger_raw.empty
 portfolio_ok = port_df is not None and not port_df.empty

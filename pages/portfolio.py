@@ -2,10 +2,13 @@ import streamlit as st
 import portfolio_tabs
 from config import load_config
 from data_sources import DataSourceError, load_portfolio, sheet_link
+from source_picker import resolve, sample_banner
 
 st.title("💼 Portfolio")
 
-source = load_config().portfolio
+active = resolve("portfolio", load_config())
+source = active.source
+sample_banner(active)
 
 # ── Sidebar ────────────────────────────────────────────────────────────────
 with st.sidebar:
@@ -18,13 +21,6 @@ with st.sidebar:
         st.rerun()
 
 # ── Load data ──────────────────────────────────────────────────────────────
-if source is None:
-    st.info(
-        "No portfolio connected yet. Add a `[connections.portfolio_gsheets]` section to "
-        "`.streamlit/secrets.toml` (see the README's setup section)."
-    )
-    st.stop()
-
 try:
     result = load_portfolio(source)
 except DataSourceError as e:
